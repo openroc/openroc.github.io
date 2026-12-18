@@ -1,21 +1,30 @@
 ---
-layout: page
+layout: default
+permalink: /tags/
 title: Tags
-header: Posts By Tag
-group: navigation
+description: 按标签浏览文章。
+body_class: list
 ---
-{% include JB/setup %}
+<header class="page-header">
+  <h1>{{ page.title }}</h1>
+</header>
 
-<ul class="tag_box inline">
-  {% assign tags_list = site.tags %}  
-  {% include JB/tags_list %}
-</ul>
-
-
-{% for tag in site.tags %} 
-  <h2 id="{{ tag[0] }}-ref">{{ tag[0] }}</h2>
-  <ul>
-    {% assign pages_list = tag[1] %}  
-    {% include JB/pages_list %}
+<div class="post-content md-content">
+  {% if site.tags.size == 0 %}
+  <p>暂无标签。</p>
+  {% else %}
+  <ul class="terms-tags">
+    {% for tag in site.tags %}{% assign tslug = tag[0] | slugify %}
+    <li><a href="{{ '/tags/#' | append: tslug | relative_url }}">{{ tag[0] }} <span class="archive-count">{{ tag[1].size }}</span></a></li>
+    {% endfor %}
   </ul>
-{% endfor %}
+
+  {% for tag in site.tags %}
+  <h2 id="{{ tag[0] | slugify }}">{{ tag[0] }}</h2>  <ul>
+    {% for post in tag[1] %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> &middot; <span class="archive-meta">{{ post.date | date: "%Y-%m-%d" }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  {% endif %}
+</div>

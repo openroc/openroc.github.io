@@ -1,8 +1,12 @@
 ---
-# Remember to set production_url in your _config.yml file!
+# Sitemap for the site.
 title : Sitemap
 ---
 {% for page in site.pages %}
-{{site.production_url}}{{ page.url }}{% endfor %}
+{% unless page.url == "/404.html" %}
+{{ site.production_url }}{{ page.url }}
+{% endunless %}
+{% endfor %}
 {% for post in site.posts %}
-{{site.production_url}}{{ post.url }}{% endfor %}
+{{ site.production_url }}{{ post.url }}
+{% endfor %}

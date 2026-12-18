@@ -1,5 +1,33 @@
 ---
 layout: default
 ---
-{% include JB/setup %}
-{% include themes/bootstrap-3/post.html %}
+<article class="post-single">
+  <header class="post-header">
+    {% if page.breadcrumbs %}
+    <nav class="breadcrumbs">
+      {% for crumb in page.breadcrumbs %}<a href="{{ crumb.url | relative_url }}">{{ crumb.title }}</a><span>&rsaquo;</span>{% endfor %}
+    </nav>
+    {% endif %}
+    <h1 class="post-title entry-hint-parent">{{ page.title }}</h1>
+    {% if page.description %}
+    <div class="post-description">{{ page.description }}</div>
+    {% endif %}
+    {% if page.date %}
+    <div class="post-meta">
+      <span>{{ page.date | date: "%B %e, %Y" }}</span>
+    </div>
+    {% endif %}
+  </header>
+
+  <div class="post-content md-content">
+    {{ content }}
+  </div>
+
+  {% if page.tags and page.tags.size > 0 %}
+  <footer class="post-footer">
+    <ul class="post-tags">
+      {% for tag in page.tags %}{% assign tslug = tag | slugify %}<li><a href="{{ '/tags/#' | append: tslug | relative_url }}">{{ tag }}</a></li>{% endfor %}
+    </ul>
+  </footer>
+  {% endif %}
+</article>

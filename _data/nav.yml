@@ -1,0 +1,14 @@
+primary:
+  - title: "首页"
+    url: "/"
+  - title: "2026 项目"
+    url: "/projects/"
+  - title: "归档"
+    url: "/archive/"
+  - title: "分类"
+    url: "/categories/"
+  - title: "标签"
+    url: "/tags/"
+  - title: "GitHub"
+    url: "https://github.com/openroc"
+    external: true

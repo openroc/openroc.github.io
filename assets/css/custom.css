@@ -1,0 +1,85 @@
+/*
+  Site-specific overrides on top of PaperMod.
+  PaperMod itself is MIT licensed (c) nanxiaobei, adityatelange.
+*/
+
+/* ---- 首页 home-info ---- */
+.home-info {
+    margin: var(--gap) 0 calc(var(--gap) * 1.5) 0;
+    padding: 0 var(--content-gap);
+}
+
+.home-info h1 {
+    font-size: 40px;
+    margin: 0 0 8px 0;
+}
+
+.home-info p {
+    color: var(--secondary);
+    font-size: 17px;
+    margin: 0;
+}
+
+/* ---- 表格在窄屏可横向滚动 ---- */
+.md-content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.md-content table td,
+.md-content table th {
+    vertical-align: top;
+}
+
+.md-content table td code,
+.md-content table th code {
+    white-space: nowrap;
+}
+
+/* ---- 小标题（仓库名后的语言标注） ---- */
+.md-content h3 small {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 400;
+    margin-inline-start: 6px;
+}
+
+/* ---- lead 段落 ---- */
+.lead {
+    font-size: 18px;
+    color: var(--secondary);
+}
+
+/* ---- 归档条目 ---- */
+.archive-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.archive-entry-title a {
+    font-size: 17px;
+}
+
+/* ---- 菜单在窄屏的可用性 ---- */
+@media screen and (max-width: 480px) {
+    .logo a {
+        font-size: 20px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .home-info h1 {
+        font-size: 32px;
+    }
+}
+
+/* ---- 代码块内的行内代码不应继承表格样式 ---- */
+.md-content pre code {
+    font-size: 0.85em;
+}

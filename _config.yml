@@ -2,9 +2,11 @@
 # For more see: http://jekyllrb.com/docs/permalinks/
 permalink: /:categories/:year/:month/:day/:title
 
-exclude: [".rvmrc", ".rbenv-version", "README.md", "Rakefile", "changelog.md"]
-highlighter: false 
+exclude: [".rvmrc", ".rbenv-version", "README.md", "Rakefile", "changelog.md", "Gemfile", "Gemfile.lock", "vendor"]
+highlighter: false
 markdown: redcarpet
+lang: zh-CN
+description: openroc 的博客与开源项目：量化交易系统、AI Agent 工具化、MCP 数据服务。
 
 # Themes are encouraged to use these universal variables
 # so be sure to set them if your theme uses them.
@@ -26,7 +28,7 @@ author :
 # Else if you are pushing to username.github.io, replace with your username.
 # Finally if you are pushing to a GitHub project page, include the project name at the end.
 #
-production_url : http://openroc.github.io
+production_url : https://openroc.github.io
 
 # All Jekyll-Bootstrap specific configurations are namespaced into this hash
 #

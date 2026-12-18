@@ -2,12 +2,10 @@
 layout: post
 category: Misc
 title: Welcome, Hello world~!
-tagline: 
+tagline:
 tags: [ hello, world, openroc ]
 published: true
+date: 2011-01-01
 ---
 
-{% include JB/setup %}
-
-
-    Hellow World -- openroc
+Hellow World -- openroc

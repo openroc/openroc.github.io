@@ -16,7 +16,14 @@
     {% if site.JB.ASSET_PATH %}
       {% assign ASSET_PATH = site.JB.ASSET_PATH %}
     {% else %}
-      {% capture ASSET_PATH %}{{ BASE_PATH }}/assets/themes/{{ page.theme.name }}{% endcapture %}
+      {% comment %}
+      - Theme name must not rely on `page.theme`: the `theme:` key lives in
+        _layouts/default.html front matter, which modern Jekyll (3.x/4.x, used by
+        GitHub Pages) no longer merges into `page`. Fall back to the configured
+        name so asset URLs never collapse to /assets/themes//.
+      {% endcomment %}
+      {% assign jb_theme_name = page.theme.name | default: site.JB.theme_name | default: "bootstrap-3" %}
+      {% capture ASSET_PATH %}{{ BASE_PATH }}/assets/themes/{{ jb_theme_name }}{% endcapture %}
     {% endif %}  
   {% endif %}
 {% endcapture %}{% assign jbcache = nil %}

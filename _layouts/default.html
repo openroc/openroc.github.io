@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'zh-CN' }}" dir="auto" data-theme="auto">
+<html lang="{{ page.lang | default: site.lang }}" dir="auto" data-theme="auto">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <meta name="robots" content="index, follow">
   {% if page.description %}<meta name="description" content="{{ page.description | strip_html | truncate: 160 }}">{% endif %}
+  {% if page.lang %}<meta name="content-language" content="{{ page.lang }}">{% endif %}
+  {% if page.alternate_url %}<link rel="alternate" hreflang="{{ page.alternate_lang }}" href="{{ page.alternate_url | absolute_url }}">{% endif %}
   <meta name="author" content="{{ site.author.name }}">
 
   <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
@@ -88,7 +90,9 @@
         </div>
       </div>
       <ul id="menu" class="menu">
-        {%- for item in site.data.nav.primary -%}
+        {%- assign cur_lang = page.lang | default: site.lang -%}
+        {%- assign nav = site.data.nav[cur_lang] -%}
+        {%- for item in nav.items -%}
         {%- assign item_url = item.url | relative_url -%}
         <li>
           <a href="{{ item_url }}" title="{{ item.title }}">
@@ -104,6 +108,11 @@
           </a>
         </li>
         {%- endfor -%}
+        <li class="lang-switch">
+          <a href="{{ nav.alt_url | relative_url }}" title="{{ nav.alt_label }} (Alt + L)" accesskey="l">
+            <span>{{ nav.alt_label }}</span>
+          </a>
+        </li>
       </ul>
     </nav>
   </header>

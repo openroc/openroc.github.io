@@ -1,0 +1,96 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: site.lang %}
+{% assign P = site.data.projects[lang] %}
+
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ P.title }}</h1>
+    <div class="post-description">{{ P.description }}</div>
+  </header>
+
+  <div class="post-content md-content">
+    <p class="lead">{{ P.lead }}</p>
+
+    <h2 id="principles">{% if lang == 'zh' %}设计哲学{% else %}Design Principles{% endif %}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>{% if lang == 'zh' %}原则{% else %}Principle{% endif %}</th>
+          <th>{% if lang == 'zh' %}落地方式{% else %}How it shows up in practice{% endif %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in P.principles %}
+        <tr>
+          <td><strong>{{ item.name }}</strong></td>
+          <td>{{ item.detail }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2 id="trading">
+      {% if lang == 'zh' %}一、量化 / 交易系统{% else %}I. Quantitative &amp; Trading Systems{% endif %}
+    </h2>
+    <p>{{ P.trading_intro }}</p>
+
+    {% for item in P.trading %}
+    <h3><a href="{{ item.url }}">{{ item.name }}</a> <small>{{ item.lang }}</small></h3>
+    <p>{{ item.summary }}</p>
+    <p>{{ item.detail }}</p>
+    {% endfor %}
+
+    <h2 id="mcp">
+      {% if lang == 'zh' %}二、MCP / AI 工具化{% else %}II. MCP &amp; AI Tooling{% endif %}
+    </h2>
+    <p>{{ P.mcp_intro }}</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>{% if lang == 'zh' %}仓库{% else %}Repository{% endif %}</th>
+          <th>{% if lang == 'zh' %}语言{% else %}Language{% endif %}</th>
+          <th>{% if lang == 'zh' %}说明{% else %}What it does{% endif %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in P.mcp %}
+        <tr>
+          <td><a href="{{ item.url }}">{{ item.name }}</a></td>
+          <td>{{ item.lang }}</td>
+          <td>{{ item.detail }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2 id="stack">
+      {% if lang == 'zh' %}三、技术栈与仓库分布{% else %}III. Tech Stack &amp; Repository Distribution{% endif %}
+    </h2>
+    <p>{{ P.stack_intro }}</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>{% if lang == 'zh' %}项目{% else %}Metric{% endif %}</th>
+          <th>{% if lang == 'zh' %}数值{% else %}Value{% endif %}</th>
+          <th>{% if lang == 'zh' %}说明{% else %}Notes{% endif %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in P.stats %}
+        <tr>
+          <td>{{ item.label }}</td>
+          <td>{{ item.value }}</td>
+          <td>{{ item.note }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <hr />
+    <p>{{ P.footer_note }}</p>
+  </div>
+</article>

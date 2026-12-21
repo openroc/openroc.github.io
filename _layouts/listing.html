@@ -1,0 +1,94 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: site.lang %}
+
+{% if page.title and page.hide_title != true %}
+<header class="page-header">
+  <h1>{{ page.title }}</h1>
+  {% if page.description %}
+  <div class="post-description">{{ page.description }}</div>
+  {% endif %}
+</header>
+{% endif %}
+
+{% if page.kind == 'archive' %}
+<div class="archive-posts">
+  {% assign posts = site.posts %}
+  {% if posts.size == 0 %}
+  <p>{% if lang == 'zh' %}暂无文章。{% else %}No posts yet.{% endif %}</p>
+  {% endif %}
+  {% for post in posts %}
+  <div class="archive-entry">
+    <div class="archive-entry-title">
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </div>
+    <div class="archive-meta">
+      <span>{{ post.date | date: "%Y-%m-%d" }}</span>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% elsif page.kind == 'categories' %}
+<div class="post-content md-content">
+  {% if site.categories.size == 0 %}
+  <p>{% if lang == 'zh' %}暂无分类。{% else %}No categories yet.{% endif %}</p>
+  {% else %}
+  <ul class="terms-tags">
+    {% for category in site.categories %}
+    <li><a href="{{ page.base_url | append: '#' | append: category[0] | slugify | relative_url }}">{{ category[0] }} <span class="archive-count">{{ category[1].size }}</span></a></li>
+    {% endfor %}
+  </ul>
+
+  {% for category in site.categories %}
+  <h2 id="{{ category[0] | slugify }}">{{ category[0] }}</h2>
+  <ul>
+    {% for post in category[1] %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> &middot; <span class="archive-meta">{{ post.date | date: "%Y-%m-%d" }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  {% endif %}
+</div>
+
+{% elsif page.kind == 'tags' %}
+<div class="post-content md-content">
+  {% if site.tags.size == 0 %}
+  <p>{% if lang == 'zh' %}暂无标签。{% else %}No tags yet.{% endif %}</p>
+  {% else %}
+  <ul class="terms-tags">
+    {% for tag in site.tags %}
+    <li><a href="{{ page.base_url | append: '#' | append: tag[0] | slugify | relative_url }}">{{ tag[0] }} <span class="archive-count">{{ tag[1].size }}</span></a></li>
+    {% endfor %}
+  </ul>
+
+  {% for tag in site.tags %}
+  <h2 id="{{ tag[0] | slugify }}">{{ tag[0] }}</h2>
+  <ul>
+    {% for post in tag[1] %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> &middot; <span class="archive-meta">{{ post.date | date: "%Y-%m-%d" }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  {% endif %}
+</div>
+
+{% elsif page.kind == 'pages' %}
+<div class="post-content md-content">
+  <ul>
+    {% for p in site.pages %}
+    {% unless p.url == page.url %}
+    {% if p.title %}
+    <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+    {% endif %}
+    {% endunless %}
+    {% endfor %}
+  </ul>
+</div>
+
+{% else %}
+<div class="post-content md-content">
+  {{ content }}
+</div>
+{% endif %}

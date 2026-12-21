@@ -1,0 +1,348 @@
+en:
+  title: 2026 Core Projects
+  description: openroc's 2026 core work — risk-first quantitative trading systems and MCP / AI tooling.
+  lead: >-
+    Since 2026 the focus has been two-fold: <strong>risk-first quantitative and trading systems</strong>,
+    and <strong>turning A-share and market data into tools an AI agent can call</strong>.
+    Every trading system shares one architectural idea: <em>the AI only proposes; deterministic code executes and guards the risk.</em>
+
+  principles:
+    - name: "Risk-first / Fail-closed"
+      detail: "Any order that cannot be proven safe is rejected by a <em>named rule</em> instead of being silently resized; every decision and rejection is written to an auditable store."
+    - name: "The AI only proposes"
+      detail: "The LLM handles semantic reasoning and news insight; deterministic code handles validation, pricing, execution, auditing and circuit breaking."
+    - name: "Zero-dependency bias"
+      detail: "Core front-ends and services prefer native implementations, avoiding supply-chain and registry-outage risk."
+    - name: "Auditable by design"
+      detail: "Every decision, rejection and order is persisted to SQLite; alerts are pushed to Telegram and Feishu."
+    - name: "Documentation is engineering"
+      detail: "Interface reference docs, regression tests, code-review reports and troubleshooting runbooks are maintained alongside the code."
+
+  trading_intro: "Ten owned repositories, all following the risk-first architecture."
+  trading:
+    - name: grokbot
+      lang: Python
+      url: https://github.com/openroc/grokbot
+      summary: >-
+        An automated trading system driven by Grok. xAI's Grok handles semantic reasoning and news insight and
+        produces <strong>proposals only</strong>; deterministic code is responsible for validation, pricing, order
+        placement, auditing and circuit breaking.
+      detail: >-
+        Grok(xAI) → deterministic screen → risk gateway → OMS/execution → audit + Feishu alerts.
+        Ships Binance depth data, and SMA / EMA / RSI / MACD / ATR / volume z-score / realised-volatility indicators.
+    - name: pmbot
+      lang: Python
+      url: https://github.com/openroc/pmbot
+      summary: >-
+        A modular trading system for Polymarket's Central Limit Order Book: Gamma / CLOB API integration, order-book
+        and liquidity analysis, automated order placement and cancellation, execution monitoring, retries and circuit breaking.
+      detail: >-
+        Strategy and execution communicate through the
+        <code>Signal → ExecutionEngine.execute() → ExecutionResult</code> contract, with a two-layer risk system:
+        <code>size_order</code> and <code>check_limits</code> in <code>risk/manager.py</code>.
+    - name: KalshiBot
+      lang: Python
+      url: https://github.com/openroc/KalshiBot
+      summary: >-
+        An <strong>alert-only</strong> bot for Kalshi's 15-minute gold and silver contracts
+        (<code>KXGOLD15M</code> / <code>KXSILVER15M</code>). Three setups — dip reversal, momentum scalp and
+        overreaction fade — filtered by trend, correlation and DXY.
+      detail: >-
+        The client only issues <code>GET</code> requests against a market-data allow-list; any path containing
+        <code>/orders</code>, <code>/portfolio</code> or <code>/cancel</code> raises
+        <code>KalshiReadOnlyError</code> before a request is made, and a test suite locks down the guarantee that
+        there is no order-placing code anywhere in the project.
+    - name: kalshi-bot
+      lang: Python
+      url: https://github.com/openroc/kalshi-bot
+      summary: >-
+        A lightweight implementation of the same idea, sourcing the underlying metal price from Pyth Network
+        (the same feed Kalshi settles against) and live contract odds from the Kalshi API, then pushing Telegram
+        alerts when a setup triggers.
+      detail: >-
+        The assertion <code>_assert_read_only</code> physically blocks any endpoint containing order / portfolio /
+        cancel / fcm — so you never need to hand it a Kalshi key that can trade.
+    - name: CapitalBot
+      lang: Python
+      url: https://github.com/openroc/CapitalBot
+      summary: >-
+        A self-hosted trading bot for Windows that talks directly to the <strong>official Capital.com public API</strong>
+        (no third-party broker wrapper at runtime). Multi-factor ensemble scoring feeds a hard risk gate, then
+        buy/sell orders are placed with stop-loss, take-profit and trailing-stop management.
+      detail: >-
+        Ships a backtester, HTML performance reports, an offline simulation mode and a desktop interface.
+        TradingView is optional — the bot never depends on it for a single trading decision.
+    - name: pump-trade-bot
+      lang: TypeScript
+      url: https://github.com/openroc/pump-trade-bot
+      summary: >-
+        A fast, safety-first auto-buy / auto-sell bot for Pump.fun-style tokens across <strong>Solana and EVM
+        chains</strong>. Paste a token address and the bot resolves the chain, picks the best pool, and executes
+        with your preset amount, slippage and fee settings.
+      detail: >-
+        Built on the official <code>@pump-fun/pump-sdk</code> and <code>pump-swap-sdk</code> — no hardcoded program
+        IDs or Anchor discriminators.
+    - name: CandleLab-
+      lang: JavaScript
+      url: https://github.com/openroc/CandleLab-
+      summary: >-
+        A zero-dependency interactive candlestick lab. Drag a classic pattern from the pattern library
+        <strong>onto the chart</strong>, freely resize the "predicted candle", and get a live
+        <strong>UP / DOWN / FLAT</strong> probability with a per-pattern contribution breakdown.
+      detail: >-
+        A native Node <code>http</code> server, a hand-rolled Canvas candle engine, and read-only Binance market
+        data with automatic mirror failover — falling back to deterministic synthetic data (clearly labelled in the
+        UI) when both are unreachable. 18 unit tests.
+    - name: QuotexSuite
+      lang: JavaScript
+      url: https://github.com/openroc/QuotexSuite
+      summary: >-
+        A pluggable binary-options system: live quotes → multi-timeframe candles → strategy evaluation → order
+        placement → expiry settlement → P&amp;L accounting → a web dashboard, including historical data storage,
+        a backtest API and a complete front-end.
+      detail: >-
+        The repository includes a full code-review report: 5 × P0 (capital safety / data consistency),
+        11 × P1 (security / correctness) and 9 × P2 (robustness / engineering) — all fixed, with regression evidence.
+    - name: footy-bot
+      lang: Python
+      url: https://github.com/openroc/footy-bot
+      summary: >-
+        Two independent Telegram football bots (PRE-MATCH / LIVE) sharing one backend, one database and one
+        statistical prediction engine. Probabilities come from a statistical model (time-decayed team ratings plus
+        Dixon-Coles bivariate Poisson), <strong>not written out directly by an LLM</strong>.
+      detail: >-
+        Every recommendation records odds source, retrieval time, implied probability, break-even probability,
+        expected value and confidence. Accumulator joint probabilities use Monte Carlo over the same-match score
+        matrix to handle correlation between legs. The model version only switches once out-of-sample validation
+        shows a real improvement. Paper trading throughout — real bets are never placed automatically.
+
+  mcp_intro: "Turning A-share and market data into tools an AI client can call directly."
+  mcp:
+    - name: py-yanbao-mcp
+      lang: Python
+      url: https://github.com/openroc/py-yanbao-mcp
+      detail: >-
+        A local knowledge base of A-share broker research reports: Eastmoney report download (incremental, with
+        adaptive rate limiting and backoff, plus automatic repair of corrupted PDFs) → SQLite with an FTS5 full-text
+        index → <code>bge-small-zh</code> 512-dimension semantic search → structured driver-factor extraction
+        (capacity / orders / quotes / growth / policy / cost / inventory / volume, via both rules and LLM) → RAG Q&amp;A.
+        Available as both a CLI and an MCP Server.
+    - name: py-tdx-mcp
+      lang: Python
+      url: https://github.com/openroc/py-tdx-mcp
+      detail: >-
+        A Python <strong>MCP Server</strong> exposing the TDX (Tongdaxin) client DLL's capabilities as
+        <strong>55 MCP tools</strong>: candles, live snapshots, trading calendar, fundamentals and consensus
+        estimates, sector constituents, batch endpoints, and watchlist / custom-sector operations.
+        The TQ DLL is not thread-safe, so every request runs in its own worker process; the pool scales elastically
+        2→4→2 and self-heals dead workers. 65 interface documents are bundled, with per-endpoint regression tests.
+    - name: rust_easy_tdx
+      lang: Rust + Python
+      url: https://github.com/openroc/rust_easy_tdx
+      detail: >-
+        A Rust core for the <code>easy_tdx</code> protocol with a PyO3 extension module and a pandas wrapper.
+        Implements response-frame header parsing, zlib decompression, price/volume varint decoding, K-line datetime
+        decoding and the setup handshake, with commands for quotes, candles, index candles, security counts and
+        security lists — plus golden protocol samples as tests.
+    - name: Patcher
+      lang: Rust
+      url: https://github.com/openroc/Patcher
+      detail: >-
+        A native Windows desktop patch applier: source file + unified diff → result, in three panes, supporting
+        multi-file patches. Built with eframe/egui with a hand-written Win32 FFI for clipboard access — no external dependencies.
+    - name: staybot
+      lang: JavaScript
+      url: https://github.com/openroc/staybot
+      detail: >-
+        An AI concierge for short-term rentals, covering four jobs in one service: guest Q&amp;A (per-property
+        knowledge base with LLM fallback and human escalation), Airbnb messaging (fetch, draft, guardrails, one-click
+        human approval), scheduling (availability, turnover/cleaning tasks, conflict detection) and accounting
+        follow-up (invoices, aging buckets, overdue reminders, month-end reconciliation). Zero npm dependencies.
+    - name: vertical-cam-studio
+      lang: JavaScript
+      url: https://github.com/openroc/vertical-cam-studio
+      detail: >-
+        A Windows desktop tool for physically vertical webcams: capture photo or screenshot → scale → rotate →
+        crop → save to a chosen folder. Electron + cropperjs, MIT licensed end to end so it may be closed-source and
+        redistributed, with an NSIS installer and a categorised troubleshooting manual.
+
+  stack_intro: "Repository and technology overview."
+  stats:
+    - label: "Public repositories"
+      value: "81"
+      note: "35 owned · 46 forked"
+    - label: "Stars on owned repos"
+      value: "73"
+      note: "top: <code>tsocks-macosx</code> (38)"
+    - label: "Languages"
+      value: "Python 8"
+      note: "JavaScript 7 · Rust 2 · Shell 2 · C / C# / Matlab / TypeScript / VimL 1 each"
+    - label: "Forked research"
+      value: "46"
+      note: "quant (TradingAgents-astock, ai_quant_trade, QuantDinger) · AI agents (opencode, pi, jcode, DeepSeek-Reasonix, dsh series) · tooling (litellm, one-hub)"
+
+  footer_note: 'Source: GitHub API · generated on {{ site.time | date: "%Y-%m-%d" }}'
+
+zh:
+  title: 2026 核心项目
+  description: openroc 的 2026 核心项目：量化交易系统、AI Agent 交易机器人、MCP 数据工具化。
+  lead: >-
+    自 2026 年起，项目主线聚焦两大方向：<strong>risk-first 的量化 / 交易系统</strong>，
+    以及<strong>把 A 股与市场数据标准化为 AI 可调用工具（MCP）</strong>。
+    所有交易系统共享同一套架构哲学：<em>AI 只出提案，确定性代码负责执行与风控。</em>
+
+  principles:
+    - name: "Risk-first / Fail-closed"
+      detail: "任何无法被证明安全的订单都被「具名规则」显式拒绝，而不是静默缩量；每次拒绝与决策均落库可回放。"
+    - name: "AI 只出提案"
+      detail: "LLM 负责语义推理与新闻洞察，代码负责校验、定价、下单、审计与熔断。"
+    - name: "零依赖偏好"
+      detail: "核心前端与服务优先使用原生实现，避免供应链与 registry 抖动风险。"
+    - name: "可审计"
+      detail: "决策 / 拒绝 / 订单全量写入 SQLite，告警推送 Telegram 与飞书。"
+    - name: "文档即工程"
+      detail: "接口基准文档、回归用例、Code Review 报告与故障排查手册随代码维护。"
+
+  trading_intro: "共 10 个自有仓库，全部为 risk-first 架构。"
+  trading:
+    - name: grokbot
+      lang: Python
+      url: https://github.com/openroc/grokbot
+      summary: >-
+        Grok 驱动的自动化交易系统。xAI Grok 只负责语义推理与新闻洞察并<strong>只产出提案</strong>；
+        确定性代码负责校验、定价、下单、审计与熔断。
+      detail: >-
+        Grok(xAI) → 确定性筛查 → 风险网关 → OMS/执行 → 审计 + 飞书告警。
+        内置 Binance 深度行情、SMA / EMA / RSI / MACD / ATR / 成交量 z-score / 已实现波动率指标。
+    - name: pmbot
+      lang: Python
+      url: https://github.com/openroc/pmbot
+      summary: >-
+        面向 Polymarket CLOB 的模块化交易系统：Gamma / CLOB API 集成、订单簿与流动性分析、
+        自动下单撤单、执行监控、熔断重试。
+      detail: >-
+        信号与执行通过 <code>Signal → ExecutionEngine.execute() → ExecutionResult</code> 契约通信，
+        两层风控：<code>risk/manager.py</code> 的 <code>size_order</code> 与 <code>check_limits</code>。
+    - name: KalshiBot
+      lang: Python
+      url: https://github.com/openroc/KalshiBot
+      summary: >-
+        Kalshi 15 分钟金银合约（<code>KXGOLD15M</code> / <code>KXSILVER15M</code>）<strong>纯预警</strong>机器人。
+        三套形态：Dip 反转、动量抢帽、超调 fade；三个过滤器：趋势 / 相关性 / DXY。
+      detail: >-
+        客户端仅允许 GET 且限制在行情端点白名单内，路径含 <code>/orders</code>、<code>/portfolio</code>、
+        <code>/cancel</code> 等直接抛 <code>KalshiReadOnlyError</code>，测试用例锁定「无下单代码」。
+    - name: kalshi-bot
+      lang: Python
+      url: https://github.com/openroc/kalshi-bot
+      summary: >-
+        同主题的轻量实现，行情源改用 Pyth Network（与 Kalshi 结算同源），
+        合约赔率取自 Kalshi API，触发时推送 Telegram。
+      detail: >-
+        断言 <code>_assert_read_only</code> 物理拦截任何含 order / portfolio / cancel / fcm 的端点，
+        无需给出会交易的 API Key。
+    - name: CapitalBot
+      lang: Python
+      url: https://github.com/openroc/CapitalBot
+      summary: >-
+        Windows 自托管交易机器人，直连 <strong>Capital.com 官方 public API</strong>（运行时无第三方券商封装）。
+        多因子集成打分 → 硬性风险闸门 → 自动买卖，配合止盈止损与移动止损管理。
+      detail: >-
+        附带回测器、HTML 绩效报告、离线模拟模式与桌面界面；TradingView 可选，完全自主。
+    - name: pump-trade-bot
+      lang: TypeScript
+      url: https://github.com/openroc/pump-trade-bot
+      summary: >-
+        Pump.fun 风格新币的快速自动买卖机器人，覆盖 <strong>Solana 与 EVM 双链</strong>。
+        粘贴代币地址即自动识别链、选择最优池、按预设金额 / 滑点 / 手续费执行。
+      detail: >-
+        基于官方 <code>@pump-fun/pump-sdk</code> 与 <code>pump-swap-sdk</code>，无硬编码 program id 或 Anchor discriminator。
+    - name: CandleLab-
+      lang: JavaScript
+      url: https://github.com/openroc/CandleLab-
+      summary: >-
+        零依赖交互式 K 线形态实验室。把经典形态从形态库<strong>拖到图表上</strong>，
+        自由拖拽缩放这根「预测 K 线」，实时给出 <strong>UP / DOWN / FLAT</strong> 三向概率与逐条贡献理由。
+      detail: >-
+        Node 原生 http 服务 + 自研 Canvas K 线引擎 + Binance 只读行情（主站不可达自动切公共镜像，
+        两者皆不可用回落确定性合成数据并明确标注来源），18 条单元测试。
+    - name: QuotexSuite
+      lang: JavaScript
+      url: https://github.com/openroc/QuotexSuite
+      summary: >-
+        可插拔二元期权交易系统：实时行情 → 多周期 K 线 → 策略评估 → 自动下单 → 到期结算 →
+        盈亏统计 → Web 仪表盘，含历史数据落库、回测 API 与完整前端。
+      detail: >-
+        仓库附完整 Code Review 报告：P0（资金安全/数据一致性）5 项、P1（安全/正确性）11 项、
+        P2（健壮性/工程化）9 项，均已修复并附回归证据。
+    - name: footy-bot
+      lang: Python
+      url: https://github.com/openroc/footy-bot
+      summary: >-
+        双 Telegram 足球分析机器人（PRE-MATCH / LIVE），共享后端、数据库与统计预测引擎。
+        概率来自统计模型（时间衰减球队评分 + Dixon-Coles 双变量泊松），<strong>而非 LLM 直接输出</strong>。
+      detail: >-
+        每条推荐记录赔率来源、拉取时间、隐含概率、盈亏平衡概率、EV 与置信度；
+        串关用同场比分矩阵蒙特卡洛处理腿间相关性；每日自评，仅在样本外验证有真实提升时切换模型版本；全程纸面交易。
+
+  mcp_intro: "把 A 股与市场数据标准化为 AI 客户端可直接调用的工具。"
+  mcp:
+    - name: py-yanbao-mcp
+      lang: Python
+      url: https://github.com/openroc/py-yanbao-mcp
+      detail: >-
+        A 股券商研报本地知识库：东方财富研报下载（增量 + 自适应限流退避 + 损坏 PDF 自动修复重下）
+        → SQLite + FTS5 全文索引 → <code>bge-small-zh</code> 512 维语义搜索
+        → 结构化驱动因子提取（产能/订单/报价/增速/政策/成本/库存/销量，规则 + LLM 双通道）
+        → RAG 问答。同时提供 CLI 与 MCP Server 两种使用方式。
+    - name: py-tdx-mcp
+      lang: Python
+      url: https://github.com/openroc/py-tdx-mcp
+      detail: >-
+        通达信（TDX）TQ 客户端 DLL 的 MCP Server，<strong>55 个 MCP 工具</strong>：K 线、实时快照、交易日历、
+        财务/经营/一致预期、板块成份股、批量接口、自选股与自建板块操作。
+        TQ DLL 非线程安全，故每请求独立 worker 进程，池弹性伸缩 2→4→2、死 worker 自愈。
+        收录上游 47 篇 + 补写 18 篇共 65 篇接口文档，逐接口核对入参出参并有回归用例锁定。
+    - name: rust_easy_tdx
+      lang: Rust + Python
+      url: https://github.com/openroc/rust_easy_tdx
+      detail: >-
+        easy_tdx 协议的 Rust 核心 + PyO3 扩展模块 + pandas 封装。
+        响应帧头解析、zlib 解压、价量 varint 解码、K 线时间解码、setup 握手；
+        支持行情 / K 线 / 指数 K 线 / 证券数 / 证券列表等命令，附协议 golden 样本测试。
+    - name: Patcher
+      lang: Rust
+      url: https://github.com/openroc/Patcher
+      detail: >-
+        原生 Windows 桌面「补丁应用器」：源文件 + unified diff → 结果三框流，
+        支持多文件段落补丁。eframe/egui 实现，自写 Win32 FFI 读写剪贴板，无外部依赖。
+    - name: staybot
+      lang: JavaScript
+      url: https://github.com/openroc/staybot
+      detail: >-
+        Airbnb 短租 AI 礼宾，四模块一体：宾客问答（按房源知识库 + LLM 兜底 + 敏感转人工）、
+        Airbnb 消息（拉取 / 起草 / 护栏 / 一键人工确认）、排期（可售、换房清洁、冲突检测）、
+        账务跟进（发票、账龄、逾期提醒、月末对账）。零 npm 依赖，纯 Node 标准库。
+    - name: vertical-cam-studio
+      lang: JavaScript
+      url: https://github.com/openroc/vertical-cam-studio
+      detail: >-
+        面向「摄像头物理竖装」的 Windows 桌面工具：拍照 / 屏幕截图 → 缩放 → 旋转 → 裁剪 → 保存到指定文件夹。
+        Electron + cropperjs，MIT 全链路许可可闭源商用，含 NSIS 安装包与分类故障排查手册。
+
+  stack_intro: "仓库与技术栈概览。"
+  stats:
+    - label: "公开仓库"
+      value: "81"
+      note: "自有 35 · Fork 46"
+    - label: "自有仓库 Star 合计"
+      value: "73"
+      note: "最高为 <code>tsocks-macosx</code>（38）"
+    - label: "语言分布"
+      value: "Python 8"
+      note: "JavaScript 7 · Rust 2 · Shell 2 · C / C# / Matlab / TypeScript / VimL 各 1"
+    - label: "Fork 研究方向"
+      value: "46"
+      note: "量化（TradingAgents-astock、ai_quant_trade、QuantDinger）· AI Agent（opencode、pi、jcode、DeepSeek-Reasonix、dsh 系列）· 工具链（litellm、one-hub）"
+
+  footer_note: '数据来源：GitHub API · 页面生成于 {{ site.time | date: "%Y-%m-%d" }}'

@@ -1,31 +1,11 @@
 ---
-layout: default
+layout: listing
+kind: categories
+base_url: /categories/
 permalink: /categories/
+lang: en
 title: Categories
-description: 按分类浏览文章。
-body_class: list
+description: Browse posts by category.
+alternate_lang: zh
+alternate_url: /zh/categories/
 ---
-<header class="page-header">
-  <h1>{{ page.title }}</h1>
-</header>
-
-<div class="post-content md-content">
-  {% if site.categories.size == 0 %}
-  <p>暂无分类。</p>
-  {% else %}
-  <ul class="terms-tags">
-    {% for category in site.categories %}
-    <li><a href="{{ '/categories/' | append: '#' | append: category[0] | slugify | relative_url }}">{{ category[0] }} <span class="archive-count">{{ category[1].size }}</span></a></li>
-    {% endfor %}
-  </ul>
-
-  {% for category in site.categories %}
-  <h2 id="{{ category[0] | slugify }}">{{ category[0] }}</h2>
-  <ul>
-    {% for post in category[1] %}
-    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> &middot; <span class="archive-meta">{{ post.date | date: "%Y-%m-%d" }}</span></li>
-    {% endfor %}
-  </ul>
-  {% endfor %}
-  {% endif %}
-</div>

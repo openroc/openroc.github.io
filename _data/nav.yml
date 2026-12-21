@@ -1,14 +1,40 @@
-primary:
-  - title: "首页"
-    url: "/"
-  - title: "2026 项目"
-    url: "/projects/"
-  - title: "归档"
-    url: "/archive/"
-  - title: "分类"
-    url: "/categories/"
-  - title: "标签"
-    url: "/tags/"
-  - title: "GitHub"
-    url: "https://github.com/openroc"
-    external: true
+en:
+  label: Home
+  url: "/"
+  # language switch target for this locale
+  alt_url: "/zh/"
+  alt_label: "中文"
+  items:
+    - title: "Home"
+      url: "/"
+    - title: "2026 Projects"
+      url: "/projects/"
+    - title: "Archive"
+      url: "/archive/"
+    - title: "Categories"
+      url: "/categories/"
+    - title: "Tags"
+      url: "/tags/"
+    - title: "GitHub"
+      url: "https://github.com/openroc"
+      external: true
+
+zh:
+  label: 首页
+  url: "/zh/"
+  alt_url: "/"
+  alt_label: "EN"
+  items:
+    - title: "首页"
+      url: "/zh/"
+    - title: "2026 项目"
+      url: "/zh/projects/"
+    - title: "归档"
+      url: "/zh/archive/"
+    - title: "分类"
+      url: "/zh/categories/"
+    - title: "标签"
+      url: "/zh/tags/"
+    - title: "GitHub"
+      url: "https://github.com/openroc"
+      external: true

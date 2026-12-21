@@ -79,6 +79,22 @@
     }
 }
 
+/* ---- 语言切换器 ---- */
+.lang-switch a {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border: 1px solid var(--tertiary);
+    border-radius: var(--radius);
+    color: var(--secondary);
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.lang-switch a:hover {
+    color: var(--primary);
+    border-color: var(--secondary);
+}
+
 /* ---- 代码块内的行内代码不应继承表格样式 ---- */
 .md-content pre code {
     font-size: 0.85em;

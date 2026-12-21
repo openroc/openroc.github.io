@@ -6,6 +6,8 @@ tagline:
 tags: [ hello, world, openroc ]
 published: true
 date: 2011-01-01
+lang: en
+tags_base: /tags/
 ---
 
 Hellow World -- openroc

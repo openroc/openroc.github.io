@@ -1,9 +1,10 @@
 ---
 layout: default
 permalink: /
+lang: en
 title: OR
 tagline: Write the code, change the world!
-description: openroc 的博客与开源项目：量化交易系统、AI Agent 工具化、MCP 数据服务。
+description: "openroc's blog and open-source work: risk-first quantitative trading systems, AI agent tooling, and MCP data services."
 body_class: list
 ---
 {% assign posts = site.posts %}
@@ -15,7 +16,7 @@ body_class: list
 
 {% if posts.size > 0 %}
 <header class="page-header">
-  <h1>最新文章</h1>
+  <h1>Latest Posts</h1>
 </header>
 
 {% for post in posts %}
@@ -42,17 +43,18 @@ body_class: list
 <article class="post-entry">
   <header class="entry-header">
     <h2 class="entry-hint-parent">
-      <a href="{{ '/projects/' | relative_url }}">2026 核心项目</a>
+      <a href="{{ '/projects/' | relative_url }}">2026 Core Projects</a>
     </h2>
   </header>
   <div class="entry-content">
     <p>
-      量化交易系统（grokbot / pmbot / KalshiBot / CapitalBot / CandleLab / QuotexSuite / footy-bot）
-      与 MCP / AI 工具化（py-yanbao-mcp / py-tdx-mcp / rust_easy_tdx / Patcher / staybot / vertical-cam-studio）。
+      Risk-first trading systems (grokbot, pmbot, KalshiBot, CapitalBot, CandleLab, QuotexSuite, footy-bot)
+      and MCP / AI tooling that turns market data into tools an agent can call (py-yanbao-mcp, py-tdx-mcp,
+      rust_easy_tdx, Patcher, staybot, vertical-cam-studio).
     </p>
   </div>
   <footer class="entry-footer">
-    <a href="{{ '/projects/' | relative_url }}">查看完整介绍 →</a>
+    <a href="{{ '/projects/' | relative_url }}">Read the full breakdown →</a>
   </footer>
   <a class="entry-link" aria-label="2026 core projects" href="{{ '/projects/' | relative_url }}"></a>
 </article>
@@ -64,10 +66,13 @@ body_class: list
     </h2>
   </header>
   <div class="entry-content">
-    <p>81 个公开仓库（自有 35 · Fork 46）· Python / JavaScript / Rust · 自有仓库 Star 合计 73。</p>
+    <p>
+      81 public repositories (35 owned · 46 forked) in Python, JavaScript and Rust —
+      73 stars across owned projects.
+    </p>
   </div>
   <footer class="entry-footer">
-    <a href="https://github.com/openroc" rel="noopener" target="_blank">查看全部项目 →</a>
+    <a href="https://github.com/openroc" rel="noopener" target="_blank">Browse all repositories →</a>
   </footer>
   <a class="entry-link" aria-label="GitHub profile" href="https://github.com/openroc"></a>
 </article>

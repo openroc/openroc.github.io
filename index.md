@@ -9,6 +9,7 @@ body_class: list
 ---
 {% assign posts = site.posts %}
 {% assign A = site.data.projects.en.ai_usage_stat %}
+{% assign V = site.data.projects.en.voice_trans %}
 
 <div class="home-info">
   <h1>{{ site.title }}</h1>
@@ -59,6 +60,26 @@ body_class: list
     <span>{{ A.agents_label }}: {{ A.agents }}</span>
   </footer>
   <a class="entry-link" aria-label="{{ A.name }}" href="{{ '/ai-usage-stat/' | relative_url }}"></a>
+</article>
+
+<article class="post-entry featured-entry">
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">
+      <a href="{{ '/voice-trans/' | relative_url }}">{{ V.name }}</a>
+      <small class="entry-lang">{{ V.lang }}</small>
+    </h2>
+  </header>
+  <a class="featured-cover" href="{{ '/voice-trans/' | relative_url }}" aria-label="{{ V.name }}">
+    <img src="{{ '/assets/images/voice-trans.jpg' | relative_url }}"
+         alt="{{ V.name }} GUI" loading="lazy">
+  </a>
+  <div class="entry-content">
+    <p>{{ V.tagline }} {{ V.summary }}</p>
+  </div>
+  <footer class="entry-footer">
+    <span>{{ V.pipeline_label }}: {{ V.pipeline | map: 'stage' | join: " → " }}</span>
+  </footer>
+  <a class="entry-link" aria-label="{{ V.name }}" href="{{ '/voice-trans/' | relative_url }}"></a>
 </article>
 
 <article class="post-entry">

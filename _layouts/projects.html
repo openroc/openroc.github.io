@@ -44,8 +44,7 @@ layout: default
 
     <h2 id="mcp">
       {% if lang == 'zh' %}二、MCP / AI 工具化{% else %}II. MCP &amp; AI Tooling{% endif %}
-    </h2>
-    <p>{{ P.mcp_intro }}</p>
+    </h2>    <p>{{ P.mcp_intro }}</p>
 
     <table>
       <thead>
@@ -66,8 +65,42 @@ layout: default
       </tbody>
     </table>
 
+    <h2 id="local-ai">
+      {% if lang == 'zh' %}三、本地 AI 工具{% else %}III. Local AI Tooling{% endif %}
+    </h2>
+    <p>{{ P.local_ai_intro }}</p>
+
+    {% for key in P.local_ai %}
+    {% assign item = P[key] %}
+    <h3><a href="{{ item.url }}">{{ item.name }}</a> <small>{{ item.lang }}</small></h3>
+    <p>{{ item.summary }}</p>
+
+    {% if item.image %}
+    <p>
+      <a class="project-shot" href="{{ item.url }}" rel="noopener" target="_blank">
+        <img src="{{ item.image | relative_url }}" alt="{{ item.name }}" loading="lazy">
+      </a>
+    </p>
+    {% endif %}
+
+    {% if item.pipeline %}
+    <h4>{{ item.pipeline_label }}</h4>
+    <ul class="project-pipeline">
+      {% for stage in item.pipeline %}
+      <li><strong>{{ stage.stage }}</strong> — {{ stage.detail }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <ul class="project-features">
+      {% for f in item.features %}
+      <li><strong>{{ f.title }}</strong> — {{ f.detail }}</li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+
     <h2 id="stack">
-      {% if lang == 'zh' %}三、技术栈与仓库分布{% else %}III. Tech Stack &amp; Repository Distribution{% endif %}
+      {% if lang == 'zh' %}四、技术栈与仓库分布{% else %}IV. Tech Stack &amp; Repository Distribution{% endif %}
     </h2>
     <p>{{ P.stack_intro }}</p>
 

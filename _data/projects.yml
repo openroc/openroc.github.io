@@ -116,10 +116,44 @@ en:
         matrix to handle correlation between legs. The model version only switches once out-of-sample validation
         shows a real improvement. Paper trading throughout — real bets are never placed automatically.
 
+  voice_trans:
+    name: voice-trans
+    lang: Python
+    url: https://github.com/openroc/voice-trans
+    image: "/assets/images/voice-trans.jpg"
+    tagline: "Chinese speech → English speech, translated locally in real time."
+    summary: >-
+      Speak Chinese into the microphone; after a pause you hear English. The whole chain runs on your own
+      machine — recognition, translation and synthesis all local, <strong>no network involved</strong>.
+    pipeline_label: "The chain"
+    pipeline:
+      - stage: "Input"
+        detail: "Microphone or a file on disk."
+      - stage: "ASR"
+        detail: "sherpa-onnx streaming paraformer (zh-en, int8, CPU) — or FireRedASR2-AED GGUF + CrispASR on the GPU, which is more accurate."
+      - stage: "Translation"
+        detail: "Helsinki-NLP/opus-mt-zh-en (PyTorch, CPU) — or llama.cpp on the GPU."
+      - stage: "TTS"
+        detail: "sherpa-onnx vits-piper en_US-lessac-medium, then play it or write a wav."
+    features:
+      - title: "Three ways in"
+        detail: "A <strong>GUI</strong> for daily use (one window for parameters, start/stop and the log, with a Chinese-English table on the right where clicking an English line copies it); a <strong>PowerShell CLI</strong> for scripts and debugging; and <code>pipeline.py</code>, which always runs on its own without the GUI."
+      - title: "CPU by default, GPU when you want it"
+        detail: "The default path is entirely CPU — sherpa for recognition, opus-mt for translation. Switching to <code>--asr-backend firered</code> and <code>--mt-backend llama</code> trades accuracy and speed for the GPU."
+      - title: "Measured, not guessed"
+        detail: "On a GTX 1080 the round trip from stopping talking to hearing English is about <strong>3.2–3.5 s</strong>, of which 1.2 s is endpoint waiting. Every segment's latency is printed per sentence and can be written to CSV, so a slow step is visible rather than felt."
+      - title: "Layered, with the dependencies pointing one way"
+        detail: "Five layers — entry, view, session, service, shared kernel — and a layer only knows the ones below it. The GUI and the CLI talk to the facade, so a layer underneath can change without touching them."
+      - title: "A doctor command before you start"
+        detail: "<code>python -m vt doctor</code> checks models, devices, the llama server and leftover processes, and says what to fix. Models are fetched by a script that goes through a mirror and downloads only the files that are actually needed."
+      - title: "Its limits are written down"
+        detail: "Endpoint delay, whole-sentence translation rather than streaming, slow CPU synthesis, serialised turns, opus-mt quality on jargon — the README lists each one with the number behind it."
+
   ai_usage_stat:
     name: ai-usage-stat
     lang: Rust
     url: https://github.com/openroc/ai-usage-stat
+    image: "/assets/images/ai-usage-stat.jpg"
     tagline: "Local statistics for the AI coding agents running on this machine."
     summary: >-
       Each agent keeps its own usage logs in its own format; <strong>ai-usage-stat</strong> reads those logs, normalises
@@ -140,6 +174,13 @@ en:
         detail: "Agents whose logs carry no usable usage data are left out rather than guessed at. Per-agent quirks — folded content blocks, cached tokens counted as input, per-session totals — are handled by the collectors, not by the report."
       - title: "Adding an agent is code, not a setting"
         detail: "A new agent is a collector: a variant in the model, a source that lists its files and turns them into records, and a path in the configuration. The GUI and the CLI need no change."
+
+  local_ai_intro: >-
+    Two tools that run entirely on the machine: one counts what the AI coding agents are spending, the other
+    turns Chinese speech into English speech in real time.
+  local_ai:
+    - ai_usage_stat
+    - voice_trans
 
   mcp_intro: "Turning A-share and market data into tools an AI client can call directly."
   mcp:
@@ -311,10 +352,43 @@ zh:
         每条推荐记录赔率来源、拉取时间、隐含概率、盈亏平衡概率、EV 与置信度；
         串关用同场比分矩阵蒙特卡洛处理腿间相关性；每日自评，仅在样本外验证有真实提升时切换模型版本；全程纸面交易。
 
+  voice_trans:
+    name: voice-trans
+    lang: Python
+    url: https://github.com/openroc/voice-trans
+    image: "/assets/images/voice-trans.jpg"
+    tagline: "中文语音 → 英文语音，本地实时翻译。"
+    summary: >-
+      对着麦克风说中文，停顿后听到英文。整条链路跑在本机——识别、翻译、合成都在本地，<strong>不联网</strong>。
+    pipeline_label: "整条链路"
+    pipeline:
+      - stage: "输入"
+        detail: "麦克风，或磁盘上的音频文件。"
+      - stage: "ASR"
+        detail: "sherpa-onnx 流式 paraformer（中英双语，int8，CPU）；或用 GPU 跑 FireRedASR2-AED GGUF + CrispASR，更准。"
+      - stage: "翻译"
+        detail: "Helsinki-NLP/opus-mt-zh-en（PyTorch，CPU）；或用 GPU 跑 llama.cpp。"
+      - stage: "TTS"
+        detail: "sherpa-onnx vits-piper en_US-lessac-medium，然后播放或存成 wav。"
+    features:
+      - title: "三种用法"
+        detail: "<strong>图形界面</strong>供日常使用（一个窗口管住选参数、启停和日志，右边是<strong>中英对照表</strong>，点英文那行就复制）；<strong>PowerShell 命令行</strong>供脚本与调试；以及任何时候都能单独跑的 <code>pipeline.py</code>，不依赖界面。"
+      - title: "默认全 CPU，需要再上 GPU"
+        detail: "默认路线全程 CPU——sherpa 识别、opus-mt 翻译。切到 <code>--asr-backend firered</code> 与 <code>--mt-backend llama</code>，用 GPU 换取准确度和速度。"
+      - title: "实测数据，不是拍脑袋"
+        detail: "在 GTX 1080 上，从「停口」到「听见英文」整链路约 <strong>3.2~3.5 秒</strong>，其中 1.2 秒是端点等待。每句话的分环节延时都会打印出来，也可以写成 CSV 事后统计——慢在哪一环是看得见的，而不是只能感觉。"
+      - title: "分层清晰，依赖只朝一个方向"
+        detail: "入口 / 视图 / 会话 / 服务 / 共享内核五层，一层只认识它下面的层。界面与命令行都只通过门面通信，因此下面的层可以改动而不影响它们。"
+      - title: "先跑 doctor 再开工"
+        detail: "<code>python -m vt doctor</code> 会检查模型、设备、llama server 和残留进程，并告诉你怎么修。模型由脚本经镜像下载，只拉真正用得上的那些文件。"
+      - title: "把限制写在明处"
+        detail: "端点延迟、整句翻译而非流式、CPU 合成慢、单句串行、opus-mt 在术语上会飘——README 里每一条都带着对应的数字。"
+
   ai_usage_stat:
     name: ai-usage-stat
     lang: Rust
     url: https://github.com/openroc/ai-usage-stat
+    image: "/assets/images/ai-usage-stat.jpg"
     tagline: "统计本机上运行的 AI 编码 Agent 的用量。"
     summary: >-
       各 Agent 各自把用量日志写成各自的格式；<strong>ai-usage-stat</strong> 读取这些日志，归一化成统一的
@@ -335,6 +409,12 @@ zh:
         detail: "日志里没有可用用量数据的 Agent 被排除在外，而不是靠猜。各 Agent 的怪癖——折叠的内容块、缓存 token 计入输入、每会话总量——由采集器处理，不污染报表。"
       - title: "新增 Agent 是写代码，不是改设置"
         detail: "新增一个 Agent 就是一个采集器：模型里的一个变体、一个列出文件并转成记录的 source，以及配置里的一条路径。GUI 与 CLI 都不需要改动。"
+
+  local_ai_intro: >-
+    两个完全跑在本机的工具：一个统计 AI 编码 Agent 的开销，另一个把中文语音实时转成英文语音。
+  local_ai:
+    - ai_usage_stat
+    - voice_trans
 
   mcp_intro: "把 A 股与市场数据标准化为 AI 客户端可直接调用的工具。"
   mcp:

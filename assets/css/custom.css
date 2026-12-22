@@ -192,6 +192,45 @@
     font-weight: 600;
 }
 
+/* ---- 链路阶段列表 ---- */
+.project-pipeline {
+    list-style: none;
+    padding-inline-start: 0;
+    counter-reset: stage;
+}
+
+.project-pipeline li {
+    margin-bottom: 10px;
+    padding-inline-start: 30px;
+    position: relative;
+}
+
+.project-pipeline li::before {
+    counter-increment: stage;
+    content: counter(stage);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--tertiary);
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+}
+
+.project-pipeline strong {
+    font-weight: 600;
+}
+
+.md-content h4 {
+    margin-top: 28px;
+    font-size: 1.05rem;
+}
+
 .project-cta {
     display: inline-block;
     padding: 8px 18px;

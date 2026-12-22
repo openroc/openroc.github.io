@@ -206,7 +206,8 @@ en:
       value: "46"
       note: "quant (TradingAgents-astock, ai_quant_trade, QuantDinger) · AI agents (opencode, pi, jcode, DeepSeek-Reasonix, dsh series) · tooling (litellm, one-hub)"
 
-  footer_note: 'Source: GitHub API · generated on {{ site.time | date: "%Y-%m-%d" }}'
+  footer_note: "Source: GitHub API"
+  footer_date: "generated on"
 
 zh:
   title: 2026 核心项目
@@ -395,4 +396,5 @@ zh:
       value: "46"
       note: "量化（TradingAgents-astock、ai_quant_trade、QuantDinger）· AI Agent（opencode、pi、jcode、DeepSeek-Reasonix、dsh 系列）· 工具链（litellm、one-hub）"
 
-  footer_note: '数据来源：GitHub API · 页面生成于 {{ site.time | date: "%Y-%m-%d" }}'
+  footer_note: "数据来源：GitHub API"
+  footer_date: "页面生成于"

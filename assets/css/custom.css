@@ -79,20 +79,46 @@
     }
 }
 
-/* ---- 语言切换器 ---- */
-.lang-switch a {
-    font-size: 13px;
-    font-weight: 500;
-    padding: 2px 8px;
-    border: 1px solid var(--tertiary);
-    border-radius: var(--radius);
-    color: var(--secondary);
-    transition: color 0.15s, border-color 0.15s;
+/* ---- 头部切换按钮组：主题切换 + 语言切换（方形、成对） ---- */
+.logo-switches {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
 }
 
-.lang-switch a:hover {
+.logo-switches .theme-toggle,
+.logo-switches .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-height: auto;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--tertiary);
     color: var(--primary);
-    border-color: var(--secondary);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.logo-switches .theme-toggle:hover,
+.logo-switches .lang-switch:hover {
+    background-color: var(--secondary);
+    color: var(--theme);
+}
+
+.logo-switches .lang-switch {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.logo-switches .lang-switch span {
+    display: inline-block;
 }
 
 /* ---- 首页精选卡片（带封面图） ---- */

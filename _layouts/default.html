@@ -68,6 +68,8 @@
     <nav class="header-nav">
       <div class="logo">
         <a href="{{ '/' | relative_url }}" accesskey="h" title="{{ site.title }} (Alt + H)">{{ site.title }}</a>
+        {%- assign cur_lang = page.lang | default: site.lang -%}
+        {%- assign nav = site.data.nav[cur_lang] -%}
         <div class="logo-switches">
           <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
             <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
@@ -87,11 +89,13 @@
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
           </button>
+          <a class="lang-switch" href="{{ nav.alt_url | relative_url }}"
+             title="{{ nav.alt_label }} (Alt + L)" accesskey="l" aria-label="{{ nav.alt_label }}">
+            <span>{{ nav.alt_label }}</span>
+          </a>
         </div>
       </div>
       <ul id="menu" class="menu">
-        {%- assign cur_lang = page.lang | default: site.lang -%}
-        {%- assign nav = site.data.nav[cur_lang] -%}
         {%- for item in nav.items -%}
         {%- assign item_url = item.url | relative_url -%}
         <li>
@@ -108,11 +112,6 @@
           </a>
         </li>
         {%- endfor -%}
-        <li class="lang-switch">
-          <a href="{{ nav.alt_url | relative_url }}" title="{{ nav.alt_label }} (Alt + L)" accesskey="l">
-            <span>{{ nav.alt_label }}</span>
-          </a>
-        </li>
       </ul>
     </nav>
   </header>

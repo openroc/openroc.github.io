@@ -8,6 +8,7 @@ description: "openroc's blog and open-source work: risk-first quantitative tradi
 body_class: list
 ---
 {% assign posts = site.posts %}
+{% assign A = site.data.projects.en.ai_usage_stat %}
 
 <div class="home-info">
   <h1>{{ site.title }}</h1>
@@ -39,6 +40,26 @@ body_class: list
 </article>
 {% endfor %}
 {% endif %}
+
+<article class="post-entry featured-entry">
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">
+      <a href="{{ '/ai-usage-stat/' | relative_url }}">{{ A.name }}</a>
+      <small class="entry-lang">{{ A.lang }}</small>
+    </h2>
+  </header>
+  <a class="featured-cover" href="{{ '/ai-usage-stat/' | relative_url }}" aria-label="{{ A.name }}">
+    <img src="{{ '/assets/images/ai-usage-stat.jpg' | relative_url }}"
+         alt="{{ A.name }} dashboard" loading="lazy">
+  </a>
+  <div class="entry-content">
+    <p>{{ A.tagline }} {{ A.summary }}</p>
+  </div>
+  <footer class="entry-footer">
+    <span>{{ A.agents_label }}: {{ A.agents }}</span>
+  </footer>
+  <a class="entry-link" aria-label="{{ A.name }}" href="{{ '/ai-usage-stat/' | relative_url }}"></a>
+</article>
 
 <article class="post-entry">
   <header class="entry-header">

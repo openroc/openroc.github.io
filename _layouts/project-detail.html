@@ -1,0 +1,44 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: site.lang %}
+{% assign A = site.data.projects[lang].ai_usage_stat %}
+
+<article class="post-single project-detail">
+  <header class="post-header">
+    <h1 class="post-title">
+      <a href="{{ A.url }}" rel="noopener" target="_blank">{{ A.name }}</a>
+      <small>{{ A.lang }}</small>
+    </h1>
+    <div class="post-description">{{ A.tagline }}</div>
+  </header>
+
+  <div class="post-content md-content">
+    <p class="lead">{{ A.summary }}</p>
+
+    <p>
+      <a class="project-shot" href="{{ A.url }}" rel="noopener" target="_blank">
+        <img src="{{ '/assets/images/ai-usage-stat.jpg' | relative_url }}"
+             alt="{{ A.name }} dashboard" loading="lazy">
+      </a>
+    </p>
+
+    <p class="project-agents">
+      <strong>{{ A.agents_label }}:</strong> {{ A.agents }}
+    </p>
+
+    <ul class="project-features">
+      {% for f in A.features %}
+      <li>
+        <strong>{{ f.title }}</strong> — {{ f.detail }}
+      </li>
+      {% endfor %}
+    </ul>
+
+    <p>
+      <a class="project-cta" href="{{ A.url }}" rel="noopener" target="_blank">
+        {{ A.name }} on GitHub →
+      </a>
+    </p>
+  </div>
+</article>

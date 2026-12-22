@@ -116,6 +116,31 @@ en:
         matrix to handle correlation between legs. The model version only switches once out-of-sample validation
         shows a real improvement. Paper trading throughout — real bets are never placed automatically.
 
+  ai_usage_stat:
+    name: ai-usage-stat
+    lang: Rust
+    url: https://github.com/openroc/ai-usage-stat
+    tagline: "Local statistics for the AI coding agents running on this machine."
+    summary: >-
+      Each agent keeps its own usage logs in its own format; <strong>ai-usage-stat</strong> reads those logs, normalises
+      them into one record shape, caches them in a local SQLite database, and reports them two ways —
+      a <strong>GUI dashboard</strong> and a <strong>CLI</strong> that prints or exports the same numbers.
+    agents_label: "Supported agents"
+    agents: "OpenCode, DeepSeek Harness (dsh), minimax Code (mcode), Pi, Hermes, Claude Code, OpenClaude, Qwen Code, QClaw, CodeWhale, Marvis, Kun, Roo Code, Coworker, Qoder, OMP, deveco, EasyClaw"
+    features:
+      - title: "Nothing leaves the machine"
+        detail: "No network calls, no telemetry. The single exception is a remote machine you add yourself — its files are pulled over ssh, on your say-so, into a folder you pick."
+      - title: "Two front-ends, one set of numbers"
+        detail: "A GUI dashboard with per-machine views, KPI cards, a daily token chart and a sortable session table — and a CLI that prints or exports the same figures as JSON, CSV or raw records."
+      - title: "Remote machines over ssh"
+        detail: "Add a machine, and its agent files are pulled with rsync (or ssh + tar) into a local mirror. The rows land in the same cache under a host name, so machines can be counted alone or together."
+      - title: "Honest cost numbers"
+        detail: "Most of these agents run on a subscription and report <code>cost = 0</code>. A price book turns that into a figure, but the report keeps <strong>reported</strong>, <strong>estimated</strong> and <strong>approx</strong> apart, and counts unpriceable records separately instead of pricing them at zero."
+      - title: "Only what can be counted"
+        detail: "Agents whose logs carry no usable usage data are left out rather than guessed at. Per-agent quirks — folded content blocks, cached tokens counted as input, per-session totals — are handled by the collectors, not by the report."
+      - title: "Adding an agent is code, not a setting"
+        detail: "A new agent is a collector: a variant in the model, a source that lists its files and turns them into records, and a path in the configuration. The GUI and the CLI need no change."
+
   mcp_intro: "Turning A-share and market data into tools an AI client can call directly."
   mcp:
     - name: py-yanbao-mcp
@@ -284,6 +309,31 @@ zh:
       detail: >-
         每条推荐记录赔率来源、拉取时间、隐含概率、盈亏平衡概率、EV 与置信度；
         串关用同场比分矩阵蒙特卡洛处理腿间相关性；每日自评，仅在样本外验证有真实提升时切换模型版本；全程纸面交易。
+
+  ai_usage_stat:
+    name: ai-usage-stat
+    lang: Rust
+    url: https://github.com/openroc/ai-usage-stat
+    tagline: "统计本机上运行的 AI 编码 Agent 的用量。"
+    summary: >-
+      各 Agent 各自把用量日志写成各自的格式；<strong>ai-usage-stat</strong> 读取这些日志，归一化成统一的
+      记录结构，缓存进本地 SQLite，再用两种方式呈现——一个 <strong>GUI 仪表盘</strong>，
+      和一个能打印或导出同样数字的 <strong>CLI</strong>。
+    agents_label: "支持的 Agent"
+    agents: "OpenCode、DeepSeek Harness (dsh)、minimax Code (mcode)、Pi、Hermes、Claude Code、OpenClaude、Qwen Code、QClaw、CodeWhale、Marvis、Kun、Roo Code、Coworker、Qoder、OMP、deveco、EasyClaw"
+    features:
+      - title: "数据不出本机"
+        detail: "没有网络请求，没有遥测。唯一的例外是你自己添加的远程机器——经你同意，用 ssh 把它的文件拉到本地你指定的目录。"
+      - title: "两个前端，一套数字"
+        detail: "GUI 仪表盘提供按机器切换的视图、KPI 卡片、每日 token 图表和可排序的会话表；CLI 则把同样的数字打印出来，或导出为 JSON、CSV 与原始记录。"
+      - title: "通过 ssh 统计远程机器"
+        detail: "添加一台机器，用 rsync（或 ssh + tar）把它的 Agent 文件拉到本地镜像目录。记录以主机名写入同一个缓存，因此可以单看一台，也可以合看多台。"
+      - title: "诚实的成本数字"
+        detail: "这些 Agent 大多跑在订阅套餐上，每轮都上报 <code>cost = 0</code>。价格表能把它换算成金额，但报告会<strong>把上报值、估算值与近似值分开</strong>，无法定价的记录单独计数，而不是按 0 计价。"
+      - title: "只统计能被统计的"
+        detail: "日志里没有可用用量数据的 Agent 被排除在外，而不是靠猜。各 Agent 的怪癖——折叠的内容块、缓存 token 计入输入、每会话总量——由采集器处理，不污染报表。"
+      - title: "新增 Agent 是写代码，不是改设置"
+        detail: "新增一个 Agent 就是一个采集器：模型里的一个变体、一个列出文件并转成记录的 source，以及配置里的一条路径。GUI 与 CLI 都不需要改动。"
 
   mcp_intro: "把 A 股与市场数据标准化为 AI 客户端可直接调用的工具。"
   mcp:

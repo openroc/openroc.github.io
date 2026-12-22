@@ -95,6 +95,120 @@
     border-color: var(--secondary);
 }
 
+/* ---- 首页精选卡片（带封面图） ---- */
+.featured-entry {
+    padding-bottom: calc(var(--gap) - 4px);
+}
+
+.featured-cover {
+    display: block;
+    margin: 4px 0 12px 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    line-height: 0;
+}
+
+.featured-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.featured-cover:hover img {
+    transform: scale(1.015);
+}
+
+.entry-lang {
+    color: var(--secondary);
+    font-size: 13px;
+    font-weight: 400;
+    margin-inline-start: 6px;
+}
+
+.featured-entry .entry-content {
+    -webkit-line-clamp: 4;
+}
+
+/* ---- 项目详情页 ---- */
+.project-detail .post-title a {
+    text-decoration: none;
+}
+
+.project-detail .post-title small {
+    color: var(--secondary);
+    font-size: 16px;
+    font-weight: 400;
+    margin-inline-start: 8px;
+}
+
+.project-shot {
+    display: block;
+    margin: 24px 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--code-bg);
+    line-height: 0;
+}
+
+.project-shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.project-agents {
+    color: var(--secondary);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.project-features {
+    list-style: none;
+    padding-inline-start: 0;
+}
+
+.project-features li {
+    margin-bottom: 16px;
+    padding-inline-start: 18px;
+    position: relative;
+}
+
+.project-features li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tertiary);
+}
+
+.project-features strong {
+    font-weight: 600;
+}
+
+.project-cta {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: var(--theme);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.15s;
+}
+
+.project-cta:hover {
+    opacity: 0.85;
+    text-decoration: none;
+}
+
 /* ---- 代码块内的行内代码不应继承表格样式 ---- */
 .md-content pre code {
     font-size: 0.85em;

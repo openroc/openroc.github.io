@@ -149,6 +149,43 @@ en:
       - title: "Its limits are written down"
         detail: "Endpoint delay, whole-sentence translation rather than streaming, slow CPU synthesis, serialised turns, opus-mt quality on jargon — the README lists each one with the number behind it."
 
+  hecate:
+    name: hecate
+    lang: JavaScript
+    url: https://github.com/openroc/hecate
+    image: "/assets/images/hecate.jpg"
+    tagline: "Live streaming over P2P — hyperswarm + hyperdht, no relay server."
+    summary: >-
+      A desktop live-streaming app whose transport is peer-to-peer. Media fragments are written by the
+      main process straight onto the hyperswarm peers of the room topic; <strong>there is no http/flv
+      server in between</strong>. The 2022 prototype ran on vue-cli 5 and Electron 13; in 2026-12 it moved
+      to <strong>Vite 8 + Electron 45 + Vue 3.5</strong>.
+    pipeline_label: "The path of a frame"
+    pipeline:
+      - stage: "Capture"
+        detail: "MediaRecorder in the renderer — vp9 video plus opus audio."
+      - stage: "Framing"
+        detail: "The WebM framer locates Cluster boundaries and keyframes, and cuts the init segment out."
+      - stage: "Transport"
+        detail: "The main process writes each fragment onto the hyperswarm peers of the room topic. hyperdht is used for discovery, not for relaying the media."
+      - stage: "Play"
+        detail: "MediaSource (MSE) in the viewer, starting from the most recent keyframe cluster."
+    features:
+      - title: "Publish or watch, never both"
+        detail: "One window, one role, enforced by the view state machine — the room is never in an ambiguous state."
+      - title: "Six-character room codes"
+        detail: "Crockford base32 (no I / L / O / U), generated with <code>crypto.getRandomValues</code> — 32⁶ ≈ 1.07 billion combinations, copyable as an <code>hecate://</code> invite link."
+      - title: "Late join that actually starts playing"
+        detail: "A viewer arriving mid-stream begins at the most recent keyframe cluster instead of waiting for the publisher to start over."
+      - title: "Viewer-to-viewer relaying"
+        detail: "Viewers relay to each other in a tree, so the publisher is not the only source. The relay chain is verified with a deterministic in-memory test."
+      - title: "Settings resolve in exactly one place"
+        detail: "External environment variables → saved settings → config file → default, and every item shows where its effective value came from. Language and theme apply immediately; the DHT settings need a restart."
+      - title: "English and Chinese, light and dark"
+        detail: "Both switchable in the settings overlay and applied instantly, stored in the renderer's localStorage. A frameless native window with a self-drawn title bar and resize edges."
+      - title: "Verified, with the scope written down"
+        detail: "Cross-machine runs, a 30-peer mesh and dropout / re-mesh recovery are documented with sha256 hashes — and so are the cases <strong>not</strong> verified, such as two peers behind different NATs."
+
   ai_usage_stat:
     name: ai-usage-stat
     lang: Rust
@@ -231,6 +268,12 @@ en:
         A Windows desktop tool for physically vertical webcams: capture photo or screenshot → scale → rotate →
         crop → save to a chosen folder. Electron + cropperjs, MIT licensed end to end so it may be closed-source and
         redistributed, with an NSIS installer and a categorised troubleshooting manual.
+
+  p2p_intro: >-
+    A desktop live-streaming app whose transport is peer-to-peer: hyperswarm carries the media,
+    hyperdht is used only for discovery.
+  p2p:
+    - hecate
 
   stack_intro: "Repository and technology overview."
   stats:
@@ -384,6 +427,42 @@ zh:
       - title: "把限制写在明处"
         detail: "端点延迟、整句翻译而非流式、CPU 合成慢、单句串行、opus-mt 在术语上会飘——README 里每一条都带着对应的数字。"
 
+  hecate:
+    name: hecate
+    lang: JavaScript
+    url: https://github.com/openroc/hecate
+    image: "/assets/images/hecate-cn.jpg"
+    tagline: "基于 P2P 的直播——hyperswarm + hyperdht，没有中转服务器。"
+    summary: >-
+      一个传输层是点对点的桌面直播应用。媒体分片由主进程直接写进同房间 topic 的 hyperswarm peer 连接，
+      <strong>中间不经过任何 http/flv 服务</strong>。2022 年的原型跑在 vue-cli 5 + Electron 13 上，
+      2026-12 迁移到 <strong>Vite 8 + Electron 45 + Vue 3.5</strong>。
+    pipeline_label: "一帧的路径"
+    pipeline:
+      - stage: "采集"
+        detail: "渲染进程里的 MediaRecorder——vp9 视频加 opus 音频。"
+      - stage: "分帧"
+        detail: "WebM framer 定位 Cluster 边界与关键帧，并把 init segment 切出来。"
+      - stage: "传输"
+        detail: "主进程把每个分片写进同房间 topic 的 hyperswarm peer。hyperdht 只负责发现，不中转媒体。"
+      - stage: "播放"
+        detail: "观众端的 MediaSource（MSE），从最近一个含关键帧的 Cluster 起播。"
+    features:
+      - title: "要么开播，要么看播，不能同时"
+        detail: "同一个窗口只有一个身份，由视图状态机保证——房间永远不会处于含糊状态。"
+      - title: "6 位房间码"
+        detail: "Crockford base32（不含 I / L / O / U），用 <code>crypto.getRandomValues</code> 生成——32⁶ ≈ 10.7 亿种组合，可以直接复制成 <code>hecate://</code> 邀请链接。"
+      - title: "迟到入网也能立刻起播"
+        detail: "中途进房的观众从最近一个含关键帧的 Cluster 起播，不用等主播重头再来。"
+      - title: "观众之间互转"
+        detail: "观众按树状结构互相转发，主播不是唯一数据源。转发链有确定性的内存管道测试兜底。"
+      - title: "设置只在一处解析"
+        detail: "外部环境变量 → 已保存的设置 → 配置文件 → 默认值，并且每一项都显示当前生效值来自哪里。语言与主题立即生效；DHT 相关设置需要重启。"
+      - title: "中英界面，明暗主题"
+        detail: "两者都在设置浮层里切换、立即生效，存在渲染进程的 localStorage 里。窗口无边框，标题栏和缩放边都是自绘的。"
+      - title: "验证过，也写清了没验证的部分"
+        detail: "跨机实测、30 端网格、掉线重连都有 sha256 佐证——<strong>没有</strong>验证的场景（比如两个不同 NAT 下的对等端）也一并写明。"
+
   ai_usage_stat:
     name: ai-usage-stat
     lang: Rust
@@ -460,6 +539,11 @@ zh:
       detail: >-
         面向「摄像头物理竖装」的 Windows 桌面工具：拍照 / 屏幕截图 → 缩放 → 旋转 → 裁剪 → 保存到指定文件夹。
         Electron + cropperjs，MIT 全链路许可可闭源商用，含 NSIS 安装包与分类故障排查手册。
+
+  p2p_intro: >-
+    一个传输层是点对点的桌面直播应用：hyperswarm 传媒体，hyperdht 只负责发现。
+  p2p:
+    - hecate
 
   stack_intro: "仓库与技术栈概览。"
   stats:

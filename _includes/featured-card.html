@@ -1,0 +1,19 @@
+{%- assign f = include.item -%}
+<article class="post-entry featured-entry">
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">
+      <a href="{{ include.url | relative_url }}">{{ f.name }}</a>
+      <small class="entry-lang">{{ f.lang }}</small>
+    </h2>
+  </header>
+  <a class="featured-cover" href="{{ include.url | relative_url }}" aria-label="{{ f.name }}">
+    <img src="{{ include.image | relative_url }}" alt="{{ f.name }}" loading="lazy">
+  </a>
+  <div class="entry-content">
+    <p>{{ f.tagline }} {{ f.summary }}</p>
+  </div>
+  <footer class="entry-footer">
+    <span>{{ include.footer }}</span>
+  </footer>
+  <a class="entry-link" aria-label="{{ f.name }}" href="{{ include.url | relative_url }}"></a>
+</article>

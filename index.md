@@ -8,8 +8,14 @@ description: "openroc's blog and open-source work: risk-first quantitative tradi
 body_class: list
 ---
 {% assign posts = site.posts %}
+{% assign H = site.data.projects.en.hecate %}
 {% assign A = site.data.projects.en.ai_usage_stat %}
 {% assign V = site.data.projects.en.voice_trans %}
+{% assign H_stages = H.pipeline | map: "stage" | join: " → " %}
+{% assign V_stages = V.pipeline | map: "stage" | join: " → " %}
+{% assign H_footer = H.pipeline_label | append: ": " | append: H_stages %}
+{% assign A_footer = A.agents_label | append: ": " | append: A.agents %}
+{% assign V_footer = V.pipeline_label | append: ": " | append: V_stages %}
 
 <div class="home-info">
   <h1>{{ site.title }}</h1>
@@ -42,45 +48,9 @@ body_class: list
 {% endfor %}
 {% endif %}
 
-<article class="post-entry featured-entry">
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">
-      <a href="{{ '/ai-usage-stat/' | relative_url }}">{{ A.name }}</a>
-      <small class="entry-lang">{{ A.lang }}</small>
-    </h2>
-  </header>
-  <a class="featured-cover" href="{{ '/ai-usage-stat/' | relative_url }}" aria-label="{{ A.name }}">
-    <img src="{{ '/assets/images/ai-usage-stat.jpg' | relative_url }}"
-         alt="{{ A.name }} dashboard" loading="lazy">
-  </a>
-  <div class="entry-content">
-    <p>{{ A.tagline }} {{ A.summary }}</p>
-  </div>
-  <footer class="entry-footer">
-    <span>{{ A.agents_label }}: {{ A.agents }}</span>
-  </footer>
-  <a class="entry-link" aria-label="{{ A.name }}" href="{{ '/ai-usage-stat/' | relative_url }}"></a>
-</article>
-
-<article class="post-entry featured-entry">
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">
-      <a href="{{ '/voice-trans/' | relative_url }}">{{ V.name }}</a>
-      <small class="entry-lang">{{ V.lang }}</small>
-    </h2>
-  </header>
-  <a class="featured-cover" href="{{ '/voice-trans/' | relative_url }}" aria-label="{{ V.name }}">
-    <img src="{{ '/assets/images/voice-trans.jpg' | relative_url }}"
-         alt="{{ V.name }} GUI" loading="lazy">
-  </a>
-  <div class="entry-content">
-    <p>{{ V.tagline }} {{ V.summary }}</p>
-  </div>
-  <footer class="entry-footer">
-    <span>{{ V.pipeline_label }}: {{ V.pipeline | map: 'stage' | join: " → " }}</span>
-  </footer>
-  <a class="entry-link" aria-label="{{ V.name }}" href="{{ '/voice-trans/' | relative_url }}"></a>
-</article>
+{% include featured-card.html item=H url="/hecate/" image="/assets/images/hecate.jpg" footer=H_footer %}
+{% include featured-card.html item=A url="/ai-usage-stat/" image="/assets/images/ai-usage-stat.jpg" footer=A_footer %}
+{% include featured-card.html item=V url="/voice-trans/" image="/assets/images/voice-trans.jpg" footer=V_footer %}
 
 <article class="post-entry">
   <header class="entry-header">
@@ -90,9 +60,10 @@ body_class: list
   </header>
   <div class="entry-content">
     <p>
-      Risk-first trading systems (grokbot, pmbot, KalshiBot, CapitalBot, CandleLab, QuotexSuite, footy-bot)
-      and MCP / AI tooling that turns market data into tools an agent can call (py-yanbao-mcp, py-tdx-mcp,
-      rust_easy_tdx, Patcher, staybot, vertical-cam-studio).
+      Risk-first trading systems (grokbot, pmbot, KalshiBot, CapitalBot, CandleLab, QuotexSuite, footy-bot),
+      MCP / AI tooling that turns market data into tools an agent can call (py-yanbao-mcp, py-tdx-mcp,
+      rust_easy_tdx, Patcher, staybot, vertical-cam-studio), and tools that run entirely on this machine
+      (ai-usage-stat, voice-trans, hecate).
     </p>
   </div>
   <footer class="entry-footer">

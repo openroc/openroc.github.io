@@ -1,0 +1,26 @@
+{%- assign item = include.item -%}
+<h3><a href="{{ item.url }}">{{ item.name }}</a> <small>{{ item.lang }}</small></h3>
+<p>{{ item.summary }}</p>
+
+{%- if item.image -%}
+<p>
+  <a class="project-shot" href="{{ item.url }}" rel="noopener" target="_blank">
+    <img src="{{ item.image | relative_url }}" alt="{{ item.name }}" loading="lazy">
+  </a>
+</p>
+{%- endif -%}
+
+{%- if item.pipeline -%}
+<h4>{{ item.pipeline_label }}</h4>
+<ul class="project-pipeline">
+  {% for stage in item.pipeline %}
+  <li><strong>{{ stage.stage }}</strong> — {{ stage.detail }}</li>
+  {% endfor %}
+</ul>
+{%- endif -%}
+
+<ul class="project-features">
+  {% for f in item.features %}
+  <li><strong>{{ f.title }}</strong> — {{ f.detail }}</li>
+  {% endfor %}
+</ul>

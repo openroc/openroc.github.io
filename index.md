@@ -8,12 +8,15 @@ description: "openroc's blog and open-source work: risk-first quantitative tradi
 body_class: list
 ---
 {% assign posts = site.posts %}
+{% assign HD = site.data.projects.en.hyperdistribute %}
 {% assign H = site.data.projects.en.hecate %}
 {% assign A = site.data.projects.en.ai_usage_stat %}
 {% assign V = site.data.projects.en.voice_trans %}
+{% assign HD_stages = HD.pipeline | map: "stage" | join: " → " %}
 {% assign H_stages = H.pipeline | map: "stage" | join: " → " %}
 {% assign V_stages = V.pipeline | map: "stage" | join: " → " %}
 {% assign H_footer = H.pipeline_label | append: ": " | append: H_stages %}
+{% assign HD_footer = HD.pipeline_label | append: ": " | append: HD_stages %}
 {% assign A_footer = A.agents_label | append: ": " | append: A.agents %}
 {% assign V_footer = V.pipeline_label | append: ": " | append: V_stages %}
 
@@ -48,6 +51,7 @@ body_class: list
 {% endfor %}
 {% endif %}
 
+{% include featured-card.html item=HD url="/hyperdistribute/" image="/assets/images/hyperdistribute.jpg" footer=HD_footer %}
 {% include featured-card.html item=H url="/hecate/" image="/assets/images/hecate.jpg" footer=H_footer %}
 {% include featured-card.html item=A url="/ai-usage-stat/" image="/assets/images/ai-usage-stat.jpg" footer=A_footer %}
 {% include featured-card.html item=V url="/voice-trans/" image="/assets/images/voice-trans.jpg" footer=V_footer %}

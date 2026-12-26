@@ -186,6 +186,44 @@ en:
       - title: "Verified, with the scope written down"
         detail: "Cross-machine runs, a 30-peer mesh and dropout / re-mesh recovery are documented with sha256 hashes — and so are the cases <strong>not</strong> verified, such as two peers behind different NATs."
 
+  hyperdistribute:
+    name: HyperDistribute
+    lang: JavaScript
+    url: https://github.com/openroc/HyperDistribute
+    image: "/assets/images/hyperdistribute.jpg"
+    tagline: "Turn any folder into a versioned, shareable channel."
+    summary: >-
+      Peer-to-peer file distribution over <strong>Hypercore</strong>. One machine publishes (the
+      <em>writer</em>), other machines subscribe (the <em>readers</em>), and files propagate over a
+      NAT-traversing peer-to-peer network — <strong>no central server, no cloud account, no manual
+      uploads</strong>. The same core engine powers two front ends: a terminal UI for scripting and
+      headless machines, and an Electron desktop GUI.
+    pipeline_label: "How a file travels"
+    pipeline:
+      - stage: "Watch"
+        detail: "chokidar watches the writer's local folder (300 ms) and LocalDrive mirrors it into the drive."
+      - stage: "Store"
+        detail: "A Hyperdrive on Corestore — every change is an immutable Hypercore append, so the history is preserved and readers catch up incrementally."
+      - stage: "Find"
+        detail: "Peers locate each other over the Hyperswarm DHT, with relays when a direct connection is not possible."
+      - stage: "Mirror"
+        detail: "MirrorDrive pulls the drive back out into a local folder, and a drive.watch('/') handle keeps it live."
+    features:
+      - title: "The channel ID is the key"
+        detail: "Each channel is a Hyperdrive with its own encryption key, and the ID <em>is</em> that key — a 64-character hex string is the only credential a reader needs. Unknown keys are registered as reader channels automatically, so no config file has to be edited by hand."
+      - title: "Two roles, one engine"
+        detail: "A <strong>writer</strong> pushes a local folder into the channel; a <strong>reader</strong> mirrors the channel down into a local folder. <code>ChannelService</code> is shared verbatim by the terminal UI and the Electron app."
+      - title: "Deletions travel too"
+        detail: "A per-channel manifest records which files were mirrored, so a file deleted in the drive is deleted locally as well — and only that file, never unrelated content the user dropped into the folder."
+      - title: "Sessions resume on their own"
+        detail: "Channels that were running when the app closed are restarted automatically on the next launch, writers and readers alike."
+      - title: "Live status without blocking the UI"
+        detail: "Role, state, size, drive version, peer count and uptime refresh every 5 seconds and are pushed to the interface. Folder sizes are measured in the background, so a large folder never freezes the window."
+      - title: "A reader cannot write"
+        detail: "Readers are handed only the public key — the write key stays in the writer's own Corestore — and the application additionally refuses <code>addFile</code> for the reader role, so the storage layer and the application layer both refuse."
+      - title: "Offline-friendly and locked down"
+        detail: "Bootstrap is bundled locally, no CDN involved. The renderer runs with <code>contextIsolation</code> on and <code>nodeIntegration</code> off, the preload bridge exposes an explicit whitelist, and every IPC payload is validated in the main process."
+
   ai_usage_stat:
     name: ai-usage-stat
     lang: Rust
@@ -270,10 +308,11 @@ en:
         redistributed, with an NSIS installer and a categorised troubleshooting manual.
 
   p2p_intro: >-
-    A desktop live-streaming app whose transport is peer-to-peer: hyperswarm carries the media,
-    hyperdht is used only for discovery.
+    Two desktop apps whose transport is peer-to-peer. One streams live video over hyperswarm and
+    hyperdht; the other distributes files over Hypercore. Neither needs a central server.
   p2p:
     - hecate
+    - hyperdistribute
 
   stack_intro: "Repository and technology overview."
   stats:
@@ -463,6 +502,42 @@ zh:
       - title: "验证过，也写清了没验证的部分"
         detail: "跨机实测、30 端网格、掉线重连都有 sha256 佐证——<strong>没有</strong>验证的场景（比如两个不同 NAT 下的对等端）也一并写明。"
 
+  hyperdistribute:
+    name: HyperDistribute
+    lang: JavaScript
+    url: https://github.com/openroc/HyperDistribute
+    image: "/assets/images/hyperdistribute.jpg"
+    tagline: "把任意一个文件夹变成可版本化、可分享的频道。"
+    summary: >-
+      基于 <strong>Hypercore</strong> 的点对点文件分发。一台机器发布（<em>写入者</em>），其他机器订阅（<em>读取者</em>），
+      文件在一个能穿透 NAT 的点对点网络里自动传播——<strong>没有中心服务器，没有云账号，不用手动上传</strong>。
+      同一套核心引擎驱动两种前端：给脚本和无界面机器用的终端界面，以及给日常使用的 Electron 桌面端。
+    pipeline_label: "一个文件怎么走完"
+    pipeline:
+      - stage: "监听"
+        detail: "chokidar 监听写入方的本地文件夹（300 毫秒），LocalDrive 把它镜像进 drive。"
+      - stage: "存储"
+        detail: "Corestore 上的 Hyperdrive——每一次变更都是一条不可变的 Hypercore 追加，历史因此得以保留，读取者也能增量追上。"
+      - stage: "发现"
+        detail: "对等端通过 Hyperswarm DHT 互相发现，直连不通时走 relay。"
+      - stage: "镜像"
+        detail: "MirrorDrive 把 drive 拉回本地文件夹，并常驻一个 drive.watch('/') 句柄保持实时。"
+    features:
+      - title: "频道 ID 就是密钥"
+        detail: "每个频道都是一个自带加密密钥的 Hyperdrive，而 ID <em>就是</em>这个密钥——一串 64 位十六进制字符就是读取者唯一需要的凭证。陌生密钥会被自动登记为读取者频道，不必手动改配置文件。"
+      - title: "两种角色，一套引擎"
+        detail: "<strong>写入者</strong>把本地文件夹推进频道；<strong>读取者</strong>把频道镜像到本地文件夹。<code>ChannelService</code> 被终端界面和 Electron 应用原样共用。"
+      - title: "删除也会同步过去"
+        detail: "每个频道有一份清单记录镜像过哪些文件，所以 drive 里删掉的文件在本地也会被删掉——而且只删这一个文件，不会动用户自己丢进目录里的其他东西。"
+      - title: "会话自动续上"
+        detail: "应用关闭时还在跑的频道，下次启动会自动重新拉起来，写入方和读取方都一样。"
+      - title: "状态实时刷新且不卡界面"
+        detail: "角色、状态、容量、drive 版本、对等端数量、运行时长每 5 秒刷新一次并推送到界面。文件夹大小在后台测量，所以大目录也不会让窗口卡住。"
+      - title: "读取者写不了"
+        detail: "读取者只拿到公钥——写入密钥留在写入方自己的 Corestore 里——而且应用层面还会直接拒绝读取者角色的 <code>addFile</code>，存储层与应用层双重把关。"
+      - title: "离线可用，且做了收紧"
+        detail: "Bootstrap 本地打包，不走 CDN。渲染进程开启 <code>contextIsolation</code>、关闭 <code>nodeIntegration</code>，preload 只暴露白名单 IPC，所有 IPC 载荷都在主进程里校验。"
+
   ai_usage_stat:
     name: ai-usage-stat
     lang: Rust
@@ -541,9 +616,11 @@ zh:
         Electron + cropperjs，MIT 全链路许可可闭源商用，含 NSIS 安装包与分类故障排查手册。
 
   p2p_intro: >-
-    一个传输层是点对点的桌面直播应用：hyperswarm 传媒体，hyperdht 只负责发现。
+    两个传输层都是点对点的桌面应用：一个用 hyperswarm + hyperdht 做直播，一个用 Hypercore 做文件分发。
+    都不需要中心服务器。
   p2p:
     - hecate
+    - hyperdistribute
 
   stack_intro: "仓库与技术栈概览。"
   stats:

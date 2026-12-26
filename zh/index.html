@@ -10,12 +10,15 @@ alternate_lang: en
 alternate_url: /
 ---
 {% assign posts = site.posts %}
+{% assign HD = site.data.projects.zh.hyperdistribute %}
 {% assign H = site.data.projects.zh.hecate %}
 {% assign A = site.data.projects.zh.ai_usage_stat %}
 {% assign V = site.data.projects.zh.voice_trans %}
+{% assign HD_stages = HD.pipeline | map: "stage" | join: " → " %}
 {% assign H_stages = H.pipeline | map: "stage" | join: " → " %}
 {% assign V_stages = V.pipeline | map: "stage" | join: " → " %}
 {% assign H_footer = H.pipeline_label | append: ": " | append: H_stages %}
+{% assign HD_footer = HD.pipeline_label | append: ": " | append: HD_stages %}
 {% assign A_footer = A.agents_label | append: ": " | append: A.agents %}
 {% assign V_footer = V.pipeline_label | append: ": " | append: V_stages %}
 
@@ -50,6 +53,7 @@ alternate_url: /
 {% endfor %}
 {% endif %}
 
+{% include featured-card.html item=HD url="/zh/hyperdistribute/" image="/assets/images/hyperdistribute.jpg" footer=HD_footer %}
 {% include featured-card.html item=H url="/zh/hecate/" image="/assets/images/hecate-cn.jpg" footer=H_footer %}
 {% include featured-card.html item=A url="/zh/ai-usage-stat/" image="/assets/images/ai-usage-stat.jpg" footer=A_footer %}
 {% include featured-card.html item=V url="/zh/voice-trans/" image="/assets/images/voice-trans.jpg" footer=V_footer %}

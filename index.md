@@ -7,7 +7,7 @@ tagline: Write the code, change the world!
 description: "openroc's blog and open-source work: risk-first quantitative trading systems, AI agent tooling, and MCP data services."
 body_class: list
 ---
-{% assign posts = site.posts %}
+{% assign posts = site.posts | where_exp: "post", "post.archived != true" %}
 {% assign HD = site.data.projects.en.hyperdistribute %}
 {% assign H = site.data.projects.en.hecate %}
 {% assign A = site.data.projects.en.ai_usage_stat %}

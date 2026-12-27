@@ -190,7 +190,12 @@ en:
     name: HyperDistribute
     lang: JavaScript
     url: https://github.com/openroc/HyperDistribute
-    image: "/assets/images/hyperdistribute.jpg"
+    image: "/assets/images/hyperdistribute-writer.jpg"
+    images:
+      - src: "/assets/images/hyperdistribute-writer.jpg"
+        caption: "Writer mode — a running channel with the WRITER role, mirrored size, drive version, peer count and per-channel actions."
+      - src: "/assets/images/hyperdistribute-reader.jpg"
+        caption: "Reader mode — the same mirrored size and drive version, with the reader's own local sync folder."
     tagline: "Turn any folder into a versioned, shareable channel."
     summary: >-
       Peer-to-peer file distribution over <strong>Hypercore</strong>. One machine publishes (the
@@ -506,7 +511,12 @@ zh:
     name: HyperDistribute
     lang: JavaScript
     url: https://github.com/openroc/HyperDistribute
-    image: "/assets/images/hyperdistribute.jpg"
+    image: "/assets/images/hyperdistribute-writer.jpg"
+    images:
+      - src: "/assets/images/hyperdistribute-writer.jpg"
+        caption: "写入方模式——正在运行的频道，角色为 WRITER，带镜像容量、drive 版本、对等端数量与逐频道操作按钮。"
+      - src: "/assets/images/hyperdistribute-reader.jpg"
+        caption: "读取方模式——同样的镜像容量与 drive 版本，以及读取方自己的本地同步目录。"
     tagline: "把任意一个文件夹变成可版本化、可分享的频道。"
     summary: >-
       基于 <strong>Hypercore</strong> 的点对点文件分发。一台机器发布（<em>写入者</em>），其他机器订阅（<em>读取者</em>），

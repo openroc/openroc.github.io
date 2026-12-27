@@ -16,11 +16,24 @@ layout: default
   <div class="post-content md-content">
     <p class="lead">{{ D.summary }}</p>
 
+    {% if D.images %}
+    <div class="project-gallery">
+      {% for shot in D.images %}
+      <figure>
+        <a class="project-shot" href="{{ D.url }}" rel="noopener" target="_blank">
+          <img src="{{ shot.src | relative_url }}" alt="{{ D.name }}" loading="lazy">
+        </a>
+        {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+    {% else %}
     <p>
       <a class="project-shot" href="{{ D.url }}" rel="noopener" target="_blank">
         <img src="{{ D.image | relative_url }}" alt="{{ D.name }}" loading="lazy">
       </a>
     </p>
+    {% endif %}
 
     <h4>{{ D.pipeline_label }}</h4>
     <ul class="project-pipeline">

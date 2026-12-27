@@ -51,10 +51,10 @@ body_class: list
 {% endfor %}
 {% endif %}
 
-{% include featured-card.html item=HD url="/hyperdistribute/" image="/assets/images/hyperdistribute.jpg" footer=HD_footer %}
-{% include featured-card.html item=H url="/hecate/" image="/assets/images/hecate.jpg" footer=H_footer %}
-{% include featured-card.html item=A url="/ai-usage-stat/" image="/assets/images/ai-usage-stat.jpg" footer=A_footer %}
-{% include featured-card.html item=V url="/voice-trans/" image="/assets/images/voice-trans.jpg" footer=V_footer %}
+{% include featured-card.html item=HD url="/hyperdistribute/" footer=HD_footer %}
+{% include featured-card.html item=H url="/hecate/" footer=H_footer %}
+{% include featured-card.html item=A url="/ai-usage-stat/" footer=A_footer %}
+{% include featured-card.html item=V url="/voice-trans/" footer=V_footer %}
 
 <article class="post-entry">
   <header class="entry-header">

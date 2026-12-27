@@ -186,6 +186,22 @@
     display: block;
 }
 
+/* ---- 多图廊 ---- */
+.project-gallery {
+    margin: 24px 0;
+}
+
+.project-gallery figure {
+    margin: 0 0 22px 0;
+}
+
+.project-gallery figcaption {
+    margin-top: 8px;
+    color: var(--secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
 .project-agents {
     color: var(--secondary);
     font-size: 14px;

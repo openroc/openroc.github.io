@@ -7,7 +7,7 @@
     </h2>
   </header>
   <a class="featured-cover" href="{{ include.url | relative_url }}" aria-label="{{ f.name }}">
-    <img src="{{ include.image | relative_url }}" alt="{{ f.name }}" loading="lazy">
+    <img src="{{ f.image | relative_url }}" alt="{{ f.name }}" loading="lazy">
   </a>
   <div class="entry-content">
     <p>{{ f.tagline }} {{ f.summary }}</p>

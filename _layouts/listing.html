@@ -37,7 +37,8 @@ layout: default
   {% else %}
   <ul class="terms-tags">
     {% for category in site.categories %}
-    <li><a href="{{ page.base_url | append: '#' | append: category[0] | slugify | relative_url }}">{{ category[0] }} <span class="archive-count">{{ category[1].size }}</span></a></li>
+    {% assign cslug = category[0] | slugify %}
+    <li><a href="{{ page.base_url }}#{{ cslug }}">{{ category[0] }} <span class="archive-count">{{ category[1].size }}</span></a></li>
     {% endfor %}
   </ul>
 
@@ -59,7 +60,8 @@ layout: default
   {% else %}
   <ul class="terms-tags">
     {% for tag in site.tags %}
-    <li><a href="{{ page.base_url | append: '#' | append: tag[0] | slugify | relative_url }}">{{ tag[0] }} <span class="archive-count">{{ tag[1].size }}</span></a></li>
+    {% assign tslug = tag[0] | slugify %}
+    <li><a href="{{ page.base_url }}#{{ tslug }}">{{ tag[0] }} <span class="archive-count">{{ tag[1].size }}</span></a></li>
     {% endfor %}
   </ul>
 

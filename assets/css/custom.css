@@ -121,6 +121,104 @@
     display: inline-block;
 }
 
+/* ---- 博客列表 ---- */
+.blog-list {
+    max-width: var(--main-width);
+}
+
+.blog-entry {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.blog-entry:first-child {
+    padding-top: 0;
+}
+
+.blog-entry:last-child {
+    border-bottom: none;
+}
+
+.blog-entry-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 4px;
+}
+
+.blog-entry-title {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.35;
+}
+
+.blog-entry-title a {
+    text-decoration: none;
+}
+
+.blog-entry-title a:hover {
+    color: var(--secondary);
+}
+
+.blog-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--secondary);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.blog-entry p {
+    margin: 6px 0 0 0;
+    color: var(--secondary);
+    font-size: 16px;
+}
+
+.blog-entry .post-tags {
+    margin: 10px 0 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.blog-entry .post-tags li a {
+    display: inline-block;
+    padding: 1px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.blog-entry .post-tags li a:hover {
+    color: var(--primary);
+    border-color: var(--secondary);
+}
+
+.badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: var(--radius);
+    background: var(--tertiary);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.blog-entry.is-archived .blog-entry-title {
+    font-size: 1.15rem;
+}
+
+.blog-empty {
+    color: var(--secondary);
+    padding: 24px 0;
+}
+
 /* ---- 首页精选卡片（带封面图） ---- */
 .featured-entry {
     padding-bottom: calc(var(--gap) - 4px);

@@ -149,6 +149,51 @@ en:
       - title: "Its limits are written down"
         detail: "Endpoint delay, whole-sentence translation rather than streaming, slow CPU synthesis, serialised turns, opus-mt quality on jargon — the README lists each one with the number behind it."
 
+  local_translate:
+    name: Local Translate
+    lang: JavaScript
+    url: https://github.com/openroc/or-chrome-extension-local-translate
+    image: "/assets/images/local-translate.jpg"
+    images:
+      - src: "/assets/images/local-translate.jpg"
+        caption: "Selecting Chinese raises the 译 button; the translation arrives in a bubble card anchored to the selection."
+      - src: "/assets/images/local-translate-popup.jpg"
+        caption: "The settings popup: server address, model, target language and the troubleshooting tools."
+      - src: "/assets/images/local-translate-en2zh.jpg"
+        caption: "The other direction — English to Chinese, with the detected direction shown on the card."
+    tagline: "Select Chinese on any page; a local model translates it in place."
+    summary: >-
+      A Chrome extension that translates selected text with a <strong>local</strong> large model. Select
+      Chinese on any page and a floating <strong>译</strong> button appears; click it and the
+      translation streams into a bubble card next to the selection, Google Translate style, with
+      <strong>copy</strong> and <strong>replace the original</strong> as options.
+      The translation runs entirely through a local llama.cpp server — nothing is uploaded.
+    pipeline_label: "What happens"
+    pipeline:
+      - stage: "Select"
+        detail: "A selection on the page raises a floating 译 button. Its styles live in a Shadow DOM, so page CSS cannot cover it."
+      - stage: "Translate"
+        detail: "The content script talks straight to the local llama.cpp server over its OpenAI-compatible API; the service worker is only a fallback."
+      - stage: "Stream"
+        detail: "The translation arrives token by token and is written into a bubble card anchored to the selection."
+      - stage: "Keep or replace"
+        detail: "Copy the translation, or replace the original text in place."
+    features:
+      - title: "Nothing leaves the machine"
+        detail: "The extension only ever talks to a local llama.cpp server — no network calls, no upload. A <code>PRIVACY.md</code> ships with the repository."
+      - title: "Thinking mode off is the default, and it matters"
+        detail: "MiniCPM and Qwen3 would otherwise spend most of their time reasoning. Sending <code>chat_template_kwargs: {enable_thinking: false}</code> takes a short sentence from <strong>8.0 s / 170 tokens</strong> to <strong>0.46 s / 7 tokens</strong>, and a 160-character passage from 19.8 s to 5.0 s. Writing <em>do not think</em> in the prompt does nothing — it has to be that field."
+      - title: "Two guards against echoing the source"
+        detail: "A 2B model sometimes returns the original text unchanged. The prompt states only the target language, the result is checked against the source, and on a failure the extension retries once with a stricter prompt — then flags the card."
+      - title: "Both directions, with the source auto-detected"
+        detail: "Chinese to English by default, and English to Chinese or Chinese to Japanese, Korean and French as well. The card header shows the direction actually used."
+      - title: "Diagnostics when it does not work"
+        detail: "The popup can ping the content script, inject it into the current tab with <code>chrome.scripting</code> without a refresh, reload every tab, and test the connection to the model server."
+      - title: "End-to-end tests"
+        detail: "<code>node e2e/run.js</code> drives a headless Edge or Chromium: select Chinese, click the button, wait for the streamed translation, then replace the original."
+      - title: "Its limits are written down"
+        detail: "Top-level frames only, no iframes; selections above 5000 characters are ignored; and replacing the original keeps the plain text without the original styling."
+
   hecate:
     name: hecate
     lang: JavaScript
@@ -256,9 +301,11 @@ en:
         detail: "A new agent is a collector: a variant in the model, a source that lists its files and turns them into records, and a path in the configuration. The GUI and the CLI need no change."
 
   local_ai_intro: >-
-    Two tools that run entirely on the machine: one counts what the AI coding agents are spending, the other
-    turns Chinese speech into English speech in real time.
+    Three tools that run entirely on the machine: one translates selected text with a local model, one
+    counts what the AI coding agents are spending, and one turns Chinese speech into English speech in
+    real time.
   local_ai:
+    - local_translate
     - ai_usage_stat
     - voice_trans
 
@@ -471,6 +518,50 @@ zh:
       - title: "把限制写在明处"
         detail: "端点延迟、整句翻译而非流式、CPU 合成慢、单句串行、opus-mt 在术语上会飘——README 里每一条都带着对应的数字。"
 
+  local_translate:
+    name: Local Translate
+    lang: JavaScript
+    url: https://github.com/openroc/or-chrome-extension-local-translate
+    image: "/assets/images/local-translate.jpg"
+    images:
+      - src: "/assets/images/local-translate.jpg"
+        caption: "选中中文后浮出「译」按钮，译文以气泡卡片在选区旁流式显示。"
+      - src: "/assets/images/local-translate-popup.jpg"
+        caption: "设置弹窗：服务地址、模型、目标语言，以及一组故障排查工具。"
+      - src: "/assets/images/local-translate-en2zh.jpg"
+        caption: "另一个方向——英文译中文，卡片顶部会标出实际识别的方向。"
+    tagline: "在任意网页上选中中文，用本地大模型就地翻译。"
+    summary: >-
+      一个用<strong>本地</strong>大模型翻译选中文本的 Chrome 扩展。在任意网页上选中中文，页面会浮出
+      <strong>「译」</strong>按钮；点击后译文以气泡卡片在选区旁<strong>流式逐字显示</strong>
+      （Google Translate 风格），可一键<strong>复制</strong>或<strong>替换原文</strong>。
+      翻译全程走本地 llama.cpp 服务，<strong>不联网、不上传任何内容</strong>。
+    pipeline_label: "一次翻译发生了什么"
+    pipeline:
+      - stage: "选中"
+        detail: "页面上的选区浮出「译」按钮。样式放在 Shadow DOM 里，页面 CSS 盖不住它。"
+      - stage: "翻译"
+        detail: "内容脚本直连本地 llama.cpp 服务的 OpenAI 兼容接口；Service Worker 只是兜底。"
+      - stage: "流式"
+        detail: "译文逐 token 返回，写进锚定在选区旁的气泡卡片。"
+      - stage: "保留或替换"
+        detail: "复制译文，或者把原文直接替换掉。"
+    features:
+      - title: "数据不出本机"
+        detail: "扩展只与本地 llama.cpp 服务通信——没有网络请求，没有上传。仓库里随附 <code>PRIVACY.md</code>。"
+      - title: "默认关闭思考模式，而且这很关键"
+        detail: "MiniCPM / Qwen3 这类模型默认会先输出一大段思考内容，时间多半花在那儿。带上 <code>chat_template_kwargs: {enable_thinking: false}</code> 后，短句从 <strong>8.0 秒 / 170 tokens</strong> 降到 <strong>0.46 秒 / 7 tokens</strong>，160 字长文从 19.8 秒降到 5.0 秒。在提示词里写「不要思考」完全无效，必须是这个字段。"
+      - title: "防止模型把原文吐回来"
+        detail: "2B 量级的模型偶尔会把原文原样返回。提示词只约束目标语言，译文再与原文做一次校验；不通过就用更严格的提示词自动重试一次，仍失败则在卡片上标注。"
+      - title: "双向翻译，源语言自动识别"
+        detail: "默认中文译英文，也支持英文译中文、中文译日文 / 韩文 / 法文。卡片顶部会显示实际使用的方向。"
+      - title: "出问题时能自己查"
+        detail: "弹窗里可以 ping 内容脚本、用 <code>chrome.scripting</code> 现场注入当前标签页（不用刷新）、批量重载所有标签页，以及测试与模型服务的连接。"
+      - title: "有端到端测试"
+        detail: "<code>node e2e/run.js</code> 会驱动无头 Edge / Chromium：选中中文 → 点按钮 → 等流式译文 → 替换原文。"
+      - title: "把限制写在明处"
+        detail: "只在页面顶层生效，不处理 iframe；选区超过 5000 字符不弹按钮；替换原文只保留纯文本，不保留原文字体与样式。"
+
   hecate:
     name: hecate
     lang: JavaScript
@@ -575,8 +666,10 @@ zh:
         detail: "新增一个 Agent 就是一个采集器：模型里的一个变体、一个列出文件并转成记录的 source，以及配置里的一条路径。GUI 与 CLI 都不需要改动。"
 
   local_ai_intro: >-
-    两个完全跑在本机的工具：一个统计 AI 编码 Agent 的开销，另一个把中文语音实时转成英文语音。
+    三个完全跑在本机的工具：一个用本地模型翻译选中文本，一个统计 AI 编码 Agent 的开销，
+    还有一个把中文语音实时转成英文语音。
   local_ai:
+    - local_translate
     - ai_usage_stat
     - voice_trans
 

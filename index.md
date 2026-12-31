@@ -9,16 +9,22 @@ body_class: list
 ---
 {% assign posts = site.posts | where_exp: "post", "post.archived != true" %}
 {% assign LT = site.data.projects.en.local_translate %}
+{% assign WB = site.data.projects.en.libp2p_whiteboard %}
+{% assign RAG = site.data.projects.en.libp2p_rag %}
 {% assign HD = site.data.projects.en.hyperdistribute %}
 {% assign H = site.data.projects.en.hecate %}
 {% assign A = site.data.projects.en.ai_usage_stat %}
 {% assign V = site.data.projects.en.voice_trans %}
 {% assign LT_stages = LT.pipeline | map: "stage" | join: " → " %}
+{% assign WB_stages = WB.pipeline | map: "stage" | join: " → " %}
+{% assign RAG_stages = RAG.pipeline | map: "stage" | join: " → " %}
 {% assign HD_stages = HD.pipeline | map: "stage" | join: " → " %}
 {% assign H_stages = H.pipeline | map: "stage" | join: " → " %}
 {% assign V_stages = V.pipeline | map: "stage" | join: " → " %}
 {% assign H_footer = H.pipeline_label | append: ": " | append: H_stages %}
 {% assign LT_footer = LT.pipeline_label | append: ": " | append: LT_stages %}
+{% assign WB_footer = WB.pipeline_label | append: ": " | append: WB_stages %}
+{% assign RAG_footer = RAG.pipeline_label | append: ": " | append: RAG_stages %}
 {% assign HD_footer = HD.pipeline_label | append: ": " | append: HD_stages %}
 {% assign A_footer = A.agents_label | append: ": " | append: A.agents %}
 {% assign V_footer = V.pipeline_label | append: ": " | append: V_stages %}
@@ -54,6 +60,8 @@ body_class: list
 {% endfor %}
 {% endif %}
 
+{% include featured-card.html item=WB url="/libp2p-whiteboard/" footer=WB_footer %}
+{% include featured-card.html item=RAG url="/libp2p-rag/" footer=RAG_footer %}
 {% include featured-card.html item=LT url="/local-translate/" footer=LT_footer %}
 {% include featured-card.html item=HD url="/hyperdistribute/" footer=HD_footer %}
 {% include featured-card.html item=H url="/hecate/" footer=H_footer %}

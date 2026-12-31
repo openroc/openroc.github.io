@@ -194,6 +194,81 @@ en:
       - title: "Its limits are written down"
         detail: "Top-level frames only, no iframes; selections above 5000 characters are ignored; and replacing the original keeps the plain text without the original styling."
 
+  libp2p_whiteboard:
+    name: libp2p-whiteboard
+    lang: JavaScript
+    url: https://github.com/openroc/libp2p-whiteboard
+    tagline: "A decentralised infinite canvas — draw together, no server in the middle."
+    summary: >-
+      An open-source collaborative whiteboard built on <strong>libp2p + Yjs</strong>. Open the same room
+      link and draw together: peers talk directly or through a relay node, and the shared content is
+      merged by a <strong>CRDT</strong>, so concurrent edits need no arbiter. No business data ever
+      passes through a server.
+    pipeline_label: "What happens"
+    pipeline:
+      - stage: "Open the link"
+        detail: "The room link carries the room id, the key and the relay address. The key lives in the URL fragment, so it is never sent in an HTTP request."
+      - stage: "Connect"
+        detail: "Peers talk over libp2p — directly, or relayed through a relay node that forwards and bootstraps but holds no business data."
+      - stage: "Merge"
+        detail: "The shared content is merged by a Yjs CRDT, so two people editing at once need no arbiter."
+      - stage: "Draw"
+        detail: "Rectangle, ellipse, freehand pen and text; zoom anchored at the pointer, pan, move and resize with eight handles."
+    features:
+      - title: "No business server"
+        detail: "A relay only forwards and bootstraps — it holds no business data. The content is stored in the browser's IndexedDB, and one click turns that off too."
+      - title: "Late join catches up"
+        detail: "Joining late pulls in everything already in the room, and rejoining after a drop catches up on what changed while you were offline."
+      - title: "Undo is only yours"
+        detail: "<code>Ctrl+Z</code> and <code>Ctrl+Shift+Z</code> affect your own drawing, editing and deletion — never anyone else's. Chat is not on the undo stack at all."
+      - title: "Live status, and colours that stick"
+        detail: "The top bar shows the room id, member count, element count and connection state. Each member's colour is derived from a stable hash of its clientId, so the same person keeps the same colour across reloads."
+      - title: "Room chat"
+        detail: "Messages sync to every member of the room, and up to 300 are kept — the oldest are dropped first."
+      - title: "The room key never leaves the fragment"
+        detail: "It sits after the <code>#</code> in the URL, so it is not sent to the server in an HTTP request at all."
+      - title: "A relay that refuses to be hijacked"
+        detail: "The TCP, WebSocket and monitoring ports must differ. The relay refuses to start on a port clash instead of silently taking over the transport."
+      - title: "Its limits are written down"
+        detail: "Rooms are text and shapes on a canvas — no freehand-to-shape conversion, no selection of multiple elements, and no export to SVG or PNG."
+
+  libp2p_rag:
+    name: libp2p-rag
+    lang: TypeScript
+    url: https://github.com/openroc/libp2p-rag
+    tagline: "P2P distributed RAG — peers serve retrieval from their own private corpora."
+    summary: >-
+      Several peers each hold a <strong>private</strong> corpus, form a libp2p network, and serve retrieval
+      to one another. The client fans out across domains, merges and deduplicates, verifies every hit and
+      re-ranks locally — <strong>never passing through a central server</strong>.
+    pipeline_label: "The round trip"
+    pipeline:
+      - stage: "Advertise"
+        detail: "gossipsub signed advertisements plus a LAN DHT — two planes, and the candidate set is the union of both."
+      - stage: "Fan out"
+        detail: "The client queries across domains to multiple holders at once."
+      - stage: "Merge"
+        detail: "Hits are merged and deduplicated, then re-ranked locally down to top-k."
+      - stage: "Verify"
+        detail: "Every chunk_id is recomputed and the hit set carries receipt signatures. Tampered hits are dropped and reported as errors."
+    features:
+      - title: "Three response modes"
+        detail: "<strong>full</strong> (the original text) / <strong>snippet</strong> (a summary of at most 300 bytes) / <strong>idscore</strong> (id and score only — the text never leaves the domain)."
+      - title: "A silent empty result is never allowed"
+        detail: "A result with <code>hits=[]</code> <em>and</em> <code>errors=[]</code> is not a valid outcome. <em>Not visible</em> is not <em>does not exist</em>: every failure carries an error code, warnings are exposed separately, and <code>degraded</code>, <code>unanswered</code> and an explicit refusal are strictly distinguished."
+      - title: "Content-level verification"
+        detail: "Every <code>chunk_id</code> is recomputed and the hit set is receipt-signed, so a peer cannot hand back a chunk that does not hash to its id."
+      - title: "Fail-closed poisoning resistance"
+        detail: "Suspicious hits are removed outright, and only three physical criteria are accepted as grounds for removal."
+      - title: "Cross-replica cross-checking"
+        detail: "The same corpus held by several replicas lets the client compare score conflicts, set divergence and tie clusters."
+      - title: "A corpus that has to be self-consistent"
+        detail: "<code>chunk_id</code> is always recomputed, <code>embed_fp</code> and <code>chunker_fp</code> are always derived from the parameters, vectors must be L2 unit vectors, and the snapshot is self-checked through the server's own load path before it will start."
+      - title: "The embedding model is pinned and verified"
+        detail: "The fp32 ONNX snapshot of <code>BAAI/bge-small-zh-v1.5</code> is fetched with every file's SHA256 checked and then actually run to confirm the vectors match. With lowercasing applied, the cosine for chunks of up to 512 tokens is exactly 1.000000 — without it, nothing errors out and the cosine still looks close enough at 0.94."
+      - title: "Its limits are written down"
+        detail: "No capability-token authorisation, no cross-NAT relay v2, no Tier1 privacy layer, no scaling past 50 nodes. At 592,354 chunks × 512 dimensions all vectors live in memory (about 1.2 GB), and poisoning resistance holds in <code>full</code> mode only — under <code>snippet</code> / <code>idscore</code> the text never leaves the domain, so content-level verification is absent."
+
   hecate:
     name: hecate
     lang: JavaScript
@@ -360,9 +435,12 @@ en:
         redistributed, with an NSIS installer and a categorised troubleshooting manual.
 
   p2p_intro: >-
-    Two desktop apps whose transport is peer-to-peer. One streams live video over hyperswarm and
-    hyperdht; the other distributes files over Hypercore. Neither needs a central server.
+    Four decentralised applications. One streams live video over hyperswarm and hyperdht, one
+    distributes files over Hypercore, and two speak libp2p directly — one for a shared infinite
+    canvas, one for retrieval over private corpora. None of them needs a central server.
   p2p:
+    - libp2p_whiteboard
+    - libp2p_rag
     - hecate
     - hyperdistribute
 
@@ -562,6 +640,79 @@ zh:
       - title: "把限制写在明处"
         detail: "只在页面顶层生效，不处理 iframe；选区超过 5000 字符不弹按钮；替换原文只保留纯文本，不保留原文字体与样式。"
 
+  libp2p_whiteboard:
+    name: libp2p-whiteboard
+    lang: JavaScript
+    url: https://github.com/openroc/libp2p-whiteboard
+    tagline: "去中心化的无限画布——一起画，中间没有服务器。"
+    summary: >-
+      一个基于 <strong>libp2p + Yjs</strong> 的开源协作白板。打开同一个房间链接就能一起画：对等端直连或经
+      relay 节点通信，共享内容由 <strong>CRDT</strong> 合并，所以并发编辑不需要任何仲裁者。
+      业务数据从不经过服务器。
+    pipeline_label: "一次协作发生了什么"
+    pipeline:
+      - stage: "打开链接"
+        detail: "房间链接带着房间 id、密钥和 relay 地址。密钥在 URL 的 fragment 里，因此永远不会被放进 HTTP 请求。"
+      - stage: "连接"
+        detail: "对等端走 libp2p——直连，或经 relay 节点转发与引导；relay 只转发和引导，不持有业务数据。"
+      - stage: "合并"
+        detail: "共享内容由 Yjs CRDT 合并，两个人同时编辑也不需要仲裁者。"
+      - stage: "绘制"
+        detail: "矩形、椭圆、画笔、文字；以指针为锚点缩放、平移、拖动移动、拖八个控制点改尺寸。"
+    features:
+      - title: "没有业务服务器"
+        detail: "relay 只负责转发与引导，不持有业务数据。内容存在浏览器的 IndexedDB 里，一个开关就能关掉。"
+      - title: "迟到入网会自动补齐"
+        detail: "中途进房会拉走房间里已有的全部内容；掉线后重新加入会补上离线期间发生的变化。"
+      - title: "撤销只撤自己的"
+        detail: "<code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code> 只影响你自己的绘制、编辑和删除，绝不牵连别人。聊天根本不在撤销栈里。"
+      - title: "状态实时可见，颜色还认人"
+        detail: "顶栏实时显示房间 id、成员数、元素数和连接状态。每个成员的颜色由 clientId 的稳定哈希派生，所以同一个人刷新后颜色不变。"
+      - title: "房间聊天"
+        detail: "消息同步给房间里的每个成员，最多保留 300 条——超了先丢最旧的。"
+      - title: "房间密钥不出 fragment"
+        detail: "它待在 URL 的 <code>#</code> 之后，压根不会作为 HTTP 请求的一部分发给服务器。"
+      - title: "relay 不容许被抢端口"
+        detail: "TCP、WebSocket 和监控端口必须互不相同；端口撞了 relay 会直接拒绝启动，而不是默默接管传输。"
+      - title: "把限制写在明处"
+        detail: "房间就是画布上的文字和图形——没有手绘转图形、没有多选、也不能导出 SVG / PNG。"
+
+  libp2p_rag:
+    name: libp2p-rag
+    lang: TypeScript
+    url: https://github.com/openroc/libp2p-rag
+    tagline: "P2P 分布式 RAG——各对等端用自己的私有语料提供检索。"
+    summary: >-
+      多个对等端各自持有一份<strong>私有</strong>语料，组成 libp2p 网络并互相提供检索服务。客户端跨域扇出、
+      合并去重、逐条校验，再在本地重排——<strong>全程不经过中心服务器</strong>。
+    pipeline_label: "一个来回"
+    pipeline:
+      - stage: "广播"
+        detail: "gossipsub 签名广播 + 局域网 DHT——两个平面，候选集合是两者的并集。"
+      - stage: "扇出"
+        detail: "客户端同时向多个持有者跨域发起查询。"
+      - stage: "合并"
+        detail: "命中结果合并、去重，再在本地重排到 top-k。"
+      - stage: "校验"
+        detail: "逐条重算 chunk_id，命中集合带签名回执。被篡改的命中会被丢弃并作为错误上报。"
+    features:
+      - title: "三种响应模式"
+        detail: "<strong>full</strong>（原文）/ <strong>snippet</strong>（不超过 300 字节的摘要）/ <strong>idscore</strong>（只有 id 和分数——文本根本不出域）。"
+      - title: "绝不允许静默的空结果"
+        detail: "<code>hits=[]</code> <em>同时</em> <code>errors=[]</code> 不是合法输出。<em>看不见</em>不等于<em>不存在</em>：每个失败都带错误码，警告单独暴露，<code>degraded</code>、<code>unanswered</code> 和明确拒绝是严格区分的。"
+      - title: "内容级校验"
+        detail: "逐条重算 <code>chunk_id</code>，命中集合带签名回执——对等端无法交回一个哈希对不上自己 id 的分块。"
+      - title: "失败即关闭的投毒抵抗"
+        detail: "可疑命中一律直接移除，并且只有三条物理判据才被认可为移除理由。"
+      - title: "副本交叉核对"
+        detail: "同一份语料由多个副本持有，客户端据此比对分数冲突、集合分歧与并列簇。"
+      - title: "语料必须自洽"
+        detail: "<code>chunk_id</code> 一律重算，<code>embed_fp</code> 与 <code>chunker_fp</code> 一律由参数派生，向量必须是 L2 单位向量，落盘后还要走服务端自己的加载路径做自检，不通过就不启动。"
+      - title: "嵌入模型被钉死并验证"
+        detail: "<code>BAAI/bge-small-zh-v1.5</code> 的 fp32 ONNX 快照下载时会逐文件校验 SHA256，然后真的跑一遍确认向量一致。加上 lowercasing 后，512 token 以内的分块余弦精确为 1.000000——不加的话什么都不会报错，余弦看起来还像模像样地停在 0.94。"
+      - title: "把限制写在明处"
+        detail: "没有能力令牌鉴权、没有跨 NAT relay v2、没有 Tier1 隐私层、也没有 50 节点以上的扩展。592,354 个分块 × 512 维意味着所有向量都在内存里（约 1.2 GB），投毒抵抗只在 <code>full</code> 模式下成立——在 <code>snippet</code> / <code>idscore</code> 下文本不出域，内容级校验也就无从谈起。"
+
   hecate:
     name: hecate
     lang: JavaScript
@@ -719,9 +870,11 @@ zh:
         Electron + cropperjs，MIT 全链路许可可闭源商用，含 NSIS 安装包与分类故障排查手册。
 
   p2p_intro: >-
-    两个传输层都是点对点的桌面应用：一个用 hyperswarm + hyperdht 做直播，一个用 Hypercore 做文件分发。
-    都不需要中心服务器。
+    四个去中心化应用：一个用 hyperswarm + hyperdht 做直播，一个用 Hypercore 做文件分发，
+    还有两个直接用 libp2p——一个做共享无限画布，一个做私有语料上的检索。都不需要中心服务器。
   p2p:
+    - libp2p_whiteboard
+    - libp2p_rag
     - hecate
     - hyperdistribute
 

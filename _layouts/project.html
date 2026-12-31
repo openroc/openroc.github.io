@@ -33,6 +33,11 @@ layout: default
         <img src="{{ P.image | relative_url }}" alt="{{ P.name }}" loading="lazy">
       </a>
     </p>
+    {% else %}
+    <div class="project-banner">
+      <span class="pb-name">{{ P.name }}</span>
+      <span class="pb-url">{{ P.url | remove: "https://github.com/" }}</span>
+    </div>
     {% endif %}
 
     {% if P.pipeline %}
